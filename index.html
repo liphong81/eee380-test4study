@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EEE380 made simple</title>
+<meta name="claude:search" content="A beginner-friendly animated study guide to chip fabrication: making a wafer, photolithography, growing oxide and dopant diffusion, in plain words with everyday comparisons. Each topic has a play-through cross-section animation or a simple slider, plus simple answers to a past-year test. Looks like an illustrated lab notebook with coloured wafer cross-sections.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Spectral:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#ecebf5);--mut:light-dark(#5b5f6e,#a6aac0);--line:light-dark(#e1e3ea,#272b40);--acc:light-dark(#1d2bd8,#8e98ff);--card:light-dark(#f4f5f9,#15172a);--si:light-dark(#a2a8b6,#687088);--ox:light-dark(#8cc2ff,#3f80d4);--pr:#e0457b;--prx:light-dark(#f6bdd0,#7d2b49);--uv:#7b3fe4;--ni:light-dark(#d9a441,#b8862a);--po:light-dark(#b23a3a,#cc5555);--me:light-dark(#c9a227,#d9b440);--np:light-dark(#1d2bd8,#6f7cff);--dl:light-dark(#d8d3f3,#3b3566);--melt:#f08a24}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:700;line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(30px,4.5vw,44px)}h3{font-size:22px;margin-top:1.6em}
+.w{max-width:1240px;margin:0 auto;padding:0 18px}
+p{max-width:70ch}.mut{color:var(--mut)}code{overflow-wrap:anywhere}.scroll{overflow-x:auto}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--acc)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+input,select{font:16px Inter,sans-serif}input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
+svg text{fill:var(--ink);font:12px Inter,sans-serif}svg .sm{font-size:10.5px;fill:var(--mut)}
+.si{fill:var(--si)}.ox{fill:var(--ox)}.pr{fill:var(--pr)}.prx{fill:var(--prx)}.ni{fill:var(--ni)}.po{fill:var(--po)}.me{fill:var(--me)}.np{fill:var(--np);opacity:.8}.bgp{fill:var(--card)}.dl{fill:var(--dl)}.melt{fill:var(--melt)}
+.n{animation:pop .7s ease both}@keyframes pop{from{opacity:0;transform:translateY(-8px)}}
+.grow{transform-box:fill-box;transform-origin:bottom;animation:gr 2.4s ease-out both}@keyframes gr{from{transform:scaleY(.05)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<marker id="aU" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#7b3fe4"/></marker>
+<marker id="aK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#888"/></marker>
+<marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1d2bd8"/></marker>
+</defs></svg>
+
+<style>
+header{background:var(--acc);color:#fff;padding:28px 0 0}
+header h1{font-size:clamp(34px,5.5vw,52px);color:#fff}
+header p{color:#e4e6ff;margin:.2em 0 1em;font-size:17px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:14px}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.14)}
+section{padding:44px 0 28px;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.pl{background:var(--card);border-radius:16px;padding:14px}.pl svg{width:100%;height:auto;display:block}
+.cap{min-height:5.2em;margin:8px 2px;font-size:17px}.cap b{display:block;font-size:19px}.cap span{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dots{display:flex;gap:5px;margin-left:auto}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--acc)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.big{font-size:20px;line-height:1.5;max-width:60ch}
+.like{background:var(--card);border-radius:14px;padding:14px 18px;margin:0 0 16px;font-size:17px}
+.like b{color:var(--acc)}
+.rem{border:2px solid var(--pr);border-radius:14px;padding:14px 18px;margin:0 0 16px}
+.rem h4{margin:0 0 6px;font-size:17px;color:var(--pr)}.rem ul{margin:0;padding-left:20px}.rem li{margin:4px 0}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0}
+.out div{background:var(--bg);border-radius:10px;padding:8px 10px;font-size:14px;color:var(--mut)}.out b{display:block;font-size:19px;color:var(--ink)}
+label.r{display:block;font-size:15px;color:var(--mut);margin-top:6px}
+details{border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;font-size:17px}summary{cursor:pointer;font-weight:700;min-height:28px}
+canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+table{border-collapse:collapse;width:100%;font-size:16px}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{color:var(--mut);font-size:14px}
+</style>
+<header><div class="w">
+<h1>EEE380 made simple</h1>
+<p>Chapters 1–4 explained from zero. Press <b>Play</b> and watch, or press <b>Next</b> one step at a time.</p>
+<nav><a href="#big">The big idea</a><a href="#ch1">1 · Making a wafer</a><a href="#ch2">2 · Lithography</a><a href="#ch3">3 · Oxidation</a><a href="#ch4">4 · Diffusion</a><a href="#test">Past test answers</a></nav>
+</div></header>
+
+<section id="big"><div class="w">
+<h2>The big idea in 30 seconds</h2>
+<p class="big">A computer chip is built on a thin, round slice of silicon called a <b>wafer</b>. We build it layer by layer, like a cake. For each layer we repeat the same few moves:</p>
+<div class="like"><b>Add a layer</b> (grow or deposit) → <b>Draw a pattern</b> on it (lithography, Ch 2) → <b>Cut</b> the pattern (etch) → <b>Change the silicon</b> by adding dopant atoms (diffusion, Ch 4) → repeat.</div>
+<p class="big">Chapter 1 = how we make the wafer. Chapter 2 = how we draw patterns. Chapter 3 = how we grow glass (SiO₂) on silicon. Chapter 4 = how we push special atoms into silicon.</p>
+</div></section>
+
+<section id="ch1"><div class="w">
+<h2>Chapter 1: making a wafer</h2>
+<div class="grid">
+<div class="pl" id="pWafer"><svg viewBox="0 0 400 240"></svg><div class="cap"><b></b><span></span></div><div class="ctl"><button data-a="b">Back</button><button data-a="p">Play</button><button data-a="n">Next</button><span class="dots"></span></div></div>
+<div>
+<div class="like">Think of it like <b>making candy floss on a stick</b>: dip a stick into melted sugar, pull it up slowly while turning, and the sugar grows on it. Here the "stick" is a seed crystal and the "sugar" is melted silicon.</div>
+<div class="rem"><h4>Remember for the exam</h4><ul>
+<li><b>CZ (Czochralski)</b> = pull crystal from melted silicon in a pot. Cheap, big wafers, used for &gt;90% of chips. Downside: some oxygen gets in from the pot.</li>
+<li><b>FZ (Float zone)</b> = no pot, very pure, but small wafers only.</li>
+<li><b>Why silicon?</b> Cheap (from sand) and it grows a very good glass layer (SiO₂) on top.</li>
+<li><b>Cleanroom</b>: air with almost no dust. Class 100 = max 100 dust bits per cubic foot. Smaller number = cleaner. People are the dirtiest thing in it.</li>
+<li><b>RCA clean</b>: SC-1 removes dirt and grease → HF removes thin natural glass → SC-2 removes metal.</li>
+<li><b>FEOL</b> builds the transistors. <b>BEOL</b> builds the metal wires that connect them.</li>
+</ul></div>
+</div></div>
+</div></section>
+
+<section id="ch2"><div class="w">
+<h2>Chapter 2: lithography = drawing with light</h2>
+<div class="like">It is like <b>printing a photo</b> or <b>spray painting through a stencil</b>. The <b>mask</b> is the stencil. The <b>photoresist</b> is a light-sensitive coat. Light changes the coat where it shines, then we wash, and only the pattern is left.</div>
+<div class="grid">
+<div class="pl" id="pLitho">
+<div class="seg" id="sgRes"><button aria-pressed="false" data-v="pos">Positive resist</button><button aria-pressed="true" data-v="neg">Negative resist</button></div>
+<div class="seg" id="sgEtch"><button aria-pressed="true" data-v="dry">Dry etch</button><button aria-pressed="false" data-v="wet">Wet etch</button></div>
+<svg viewBox="0 0 400 240"></svg><div class="cap"><b></b><span></span></div><div class="ctl"><button data-a="b">Back</button><button data-a="p">Play</button><button data-a="n">Next</button><span class="dots"></span></div></div>
+<div>
+<div class="rem"><h4>Positive vs negative: the one trick</h4><ul>
+<li><b>Positive</b>: light makes it <b>weak</b> → lit part washes away → pattern is the <b>same</b> as the mask.</li>
+<li><b>Negative</b>: light makes it <b>strong</b> → lit part stays → pattern is the <b>opposite</b> of the mask.</li>
+<li>Memory trick: <b>P</b>ositive = <b>P</b>hoto copy. Negative = opposite, like an old film negative.</li>
+</ul></div>
+<div class="rem"><h4>Wet vs dry etch</h4><ul>
+<li><b>Wet</b> (liquid acid): eats in all directions (<b>isotropic</b>) → eats under the edges, round walls.</li>
+<li><b>Dry</b> (plasma gas): eats straight down (<b>anisotropic</b>) → straight walls, exact shape.</li>
+</ul></div>
+<div class="rem"><h4>Other words to know</h4><ul>
+<li><b>Soft bake</b> dries the coat and helps it stick. <b>Hard bake</b> makes it tough for etching.</li>
+<li><b>Smaller patterns</b> need shorter light wavelength (UV → deep UV → EUV 13.5 nm). R = k₁λ/NA: smaller λ or bigger NA = smaller features.</li>
+</ul></div>
+</div></div>
+</div></section>
+
+<section id="ch3"><div class="w">
+<h2>Chapter 3: oxidation = growing glass on silicon</h2>
+<div class="like">It is like <b>rust growing on iron</b>. Heat silicon with oxygen and a layer of glass (SiO₂) grows on top. This glass is a great insulator, like the plastic on a wire.</div>
+<div class="grid">
+<div class="pl">
+<div class="seg" id="sgAmb"><button aria-pressed="true" data-v="dry">Dry (oxygen gas)</button><button aria-pressed="false" data-v="wet">Wet (steam)</button></div>
+<svg id="oxSvg" viewBox="0 0 400 220"></svg>
+<label class="r">Oven temperature: <b id="vT"></b> °C</label><input type="range" id="iT" min="900" max="1200" step="25" value="1000">
+<label class="r">Time in oven: <b id="vt"></b> hours</label><input type="range" id="it" min="0" max="10" step="0.05" value="1">
+<div class="ctl"><button id="oxPlay">Play time</button></div>
+<div class="out"><div>Glass thickness<b id="oX"></b></div><div>Silicon used up<b id="oC"></b></div><div>Speed<b id="oRg"></b></div></div>
+<svg id="dgSvg" viewBox="0 0 420 230"></svg>
+</div>
+<div>
+<div class="rem"><h4>Wet vs dry (this was in the past test)</h4>
+<table><tr><th></th><th>Dry</th><th>Wet</th></tr>
+<tr><td>Uses</td><td>Oxygen gas<br>Si + O₂ → SiO₂</td><td>Steam<br>Si + 2H₂O → SiO₂ + 2H₂</td></tr>
+<tr><td>Speed</td><td>Slow</td><td>Fast (about 10×)</td></tr>
+<tr><td>Quality</td><td>Very good, dense</td><td>Lower, more holes</td></tr>
+<tr><td>Used for</td><td>Thin gate oxide</td><td>Thick field oxide</td></tr></table>
+Trick: <b>slow and careful = good quality</b>, like handwriting.</div>
+<div class="rem"><h4>Why it slows down</h4><ul>
+<li>Oxygen must travel <b>through</b> the glass to reach the silicon underneath.</li>
+<li>Thicker glass = longer trip = slower growth. Watch the curve bend.</li>
+<li>The glass eats some silicon: about <b>46%</b> of the glass is below the old surface, 54% above.</li>
+<li>Hotter oven = much faster.</li>
+</ul></div>
+</div></div>
+</div></section>
+
+<section id="ch4"><div class="w">
+<h2>Chapter 4: diffusion = atoms spreading in</h2>
+<div class="like">Drop <b>ink in water</b>: it spreads from where there is a lot to where there is little. Diffusion is the same: we put special atoms (dopants like boron or phosphorus) on the silicon surface, heat it up, and they slowly spread inside. Dopants change how silicon carries electricity.</div>
+
+<h3>Two ways atoms move</h3>
+<div class="grid">
+<div class="pl">
+<div class="out" style="margin-top:0"><div>Substitutional (blue)<b id="hS">0 hops</b></div><div>Interstitial (pink)<b id="hI">0 hops</b></div></div>
+<canvas id="cvS" style="height:200px"></canvas><p style="margin:6px 0 12px">Blue atom sits in a <b>seat</b> of the crystal. It can only move when an <b>empty seat</b> (dashed ring) comes next to it.</p>
+<canvas id="cvI" style="height:200px"></canvas><p style="margin:6px 0 0">Pink atom is small and walks in the <b>gaps</b> between seats. It never waits.</p>
+<div class="ctl" style="margin-top:10px"><button id="latReset">Restart</button></div>
+</div>
+<div>
+<div class="like">Think of a <b>full cinema</b>. A person sitting in a seat (substitutional) can only move when the seat next to them is empty, which is rare, so they move slowly. A small kid running in the aisles (interstitial) can go anywhere, anytime, so they move very fast.</div>
+<div class="rem"><h4>Remember for the exam</h4><ul>
+<li><b>Substitutional</b>: atom takes a silicon atom's place, moves using <b>empty spots (vacancies)</b>. Slow, easy to control. Boron, phosphorus, arsenic.</li>
+<li><b>Interstitial</b>: small atom moves through <b>gaps</b>. No empty spot needed. Very fast, hard to control. Copper, gold, iron.</li>
+<li>Hotter = atoms move much faster (D = D₀e<sup>−E/kT</sup>).</li>
+</ul></div>
+</div></div>
+
+<h3>The two-step recipe</h3>
+<div class="grid">
+<div class="pl">
+<canvas id="cvP" style="height:280px"></canvas>
+<label class="r">Drag to move through time</label><input type="range" id="iP" min="0" max="1" step="0.002" value="0">
+<div class="ctl"><button id="pPlay">Play both steps</button></div>
+<div class="out"><div>Now doing<b id="pS"></b></div><div>Dopant at surface<b id="pN"></b></div><div>How deep (junction x<sub>j</sub>)<b id="pX"></b></div></div>
+</div>
+<div>
+<div class="like">Like <b>putting salt on meat, then cooking it</b>. Step 1 puts a fixed amount on the surface. Step 2 heats it so the salt spreads deeper inside.</div>
+<div class="rem"><h4>Remember for the exam</h4><ul>
+<li><b>Step 1, predeposition</b>: surface kept full of dopant. Shape = <b>erfc</b> curve. Very shallow.</li>
+<li><b>Step 2, drive-in</b>: no new dopant added, the same amount spreads deeper. Shape = <b>Gaussian</b> (bell curve). Surface amount drops.</li>
+<li><b>Junction x<sub>j</sub></b>: the depth where our dopant equals the wafer's own doping (the dot).</li>
+</ul></div>
+</div></div>
+
+<h3>The sideways problem</h3>
+<div class="grid">
+<div class="pl">
+<svg id="latSvg" viewBox="0 0 400 200"></svg>
+<label class="r">How deep we diffuse: <b id="vXj"></b> µm</label><input type="range" id="iXj" min="0" max="1.8" step="0.01" value="0.5">
+<div class="out"><div>Sideways spread each side<b id="oLs"></b></div><div>Gap left between them<b id="oLc"></b></div></div>
+</div>
+<div>
+<div class="like">Ink spreads <b>sideways</b> too, not only down. The blue dopant creeps under the edge of the mask, almost as far as it goes down (about 0.87×). Drag the slider: the gap in the middle shrinks, and for tiny transistors the two sides touch. That is why tiny chips use ion implantation instead.</div>
+</div></div>
+</div></section>
+
+<section id="test"><div class="w">
+<h2>Past test answers, in simple words</h2>
+<p class="big">Q1 = Chapter 2. Q2 = Chapters 3 and 4. Q3 = diffusion vs ion implantation. I wrote these from your notes, not from an official marking scheme.</p>
+
+<h3>Question 1: lithography</h3>
+<details open><summary>a(i) Put the steps in order</summary>Wafer cleaning → photoresist spin coat → soft bake → align mask → expose pattern → develop photoresist → hard bake.<br><i>Easy way to remember: clean, coat, dry, line up, shine, wash, harden.</i></details>
+<details><summary>a(ii) Two reasons for soft bake</summary>1. Removes the solvent (dries the photoresist). 2. Makes the photoresist stick better to the wafer. (Bonus: makes the coat even.)</details>
+<details><summary>b(i) Steps from Figure 1(a) to 1(f)</summary>(a) Grow SiO₂ on clean silicon → (b) spin-coat photoresist and soft bake → (c) line up mask and shine UV → (d) develop (and hard bake) → (e) etch away the SiO₂ that is not covered → (f) remove the photoresist. Play the Chapter 2 animation in <b>Negative</b> mode: it matches exactly.</details>
+<details><summary>b(ii) Which photoresist?</summary><b>Negative.</b> The middle of the mask is black, so the middle got no light. In 1(d) the middle is washed away and the lit sides stay. Lit part stays = negative.</details>
+<details><summary>b(iii) Draw wet and dry etch</summary>Wet: the hole in the SiO₂ has <b>round walls</b> and goes a bit <b>under</b> the photoresist edges (undercut). Dry: the hole has <b>straight up-and-down walls</b>, same width as the gap in the photoresist. Switch "Wet etch" in the animation and go to step 9 to see both.</details>
+
+<h3>Question 2: oxidation and diffusion</h3>
+<details><summary>a) Wet vs dry table</summary>Copy the table in Chapter 3 above: reaction, speed, quality, use.</details>
+<details><summary>b) Substitutional vs interstitial</summary>Substitutional: the dopant atom takes the place of a silicon atom in the crystal. It can only move by jumping into an empty spot (vacancy) next to it. Slow, easy to control. Examples: B, P, As. Interstitial: a small atom moves through the gaps between silicon atoms, without needing an empty spot. Fast, hard to control. Examples: Cu, Au, Fe.</details>
+<details><summary>c) Why interstitial is faster</summary>Vacancy diffusion must wait for a rare empty spot next to the atom, and must break strong bonds to jump. An interstitial atom always has free gaps around it and is held weakly, so it needs less energy and jumps much more often. So it moves much faster.</details>
+
+<h3>Question 3: diffusion vs ion implantation</h3>
+<div class="grid">
+<div class="pl">
+<div class="seg" id="sgCh"><button aria-pressed="true" data-v="0">Straight in (0°)</button><button aria-pressed="false" data-v="7">Tilted wafer</button><button aria-pressed="false" data-v="a">Messy surface layer</button></div>
+<canvas id="cvC" style="height:300px"></canvas>
+<p style="margin:6px 0 0">Pink = dopant ions shot in from the top. Blue bars on the right show where they stop. Shot straight in, some slip down the empty "corridors" between atom rows and go too deep. (The tilt is drawn bigger than real so you can see it.)</p>
+</div>
+<div>
+<div class="like">Ion implantation is like <b>shooting tiny bullets</b> of dopant into the wafer with a gun. You control the speed (how deep) and how many (dose). Diffusion is more like <b>soaking</b>: you can't control it as well.</div>
+<details open><summary>a) Diffusion vs implant, and the sideways problem</summary>Diffusion: dopant is put on the surface and heated (900–1200 °C) for a long time, so it spreads in by itself. It spreads <b>down and sideways</b> equally. Implantation: dopant ions are sped up and shot into the wafer at room temperature. Depth set by energy, amount set by beam current × time. Very little sideways spread. In sub-10 nm transistors the sideways spread is bigger than the transistor, so source and drain touch and it stops working.</details>
+<details><summary>b) Atoms going too deep</summary>Name: <b>channelling</b>. The silicon crystal has neat rows of atoms with open "corridors" between them. Ions that enter straight along a corridor hardly hit anything, so they go much deeper (the tail). A tiny change in angle changes how many ions do this, so each chip comes out a bit different.</details>
+<details><summary>c) The fix plan</summary>Stop going too deep: (1) <b>tilt the wafer about 7°</b>, so the corridors don't line up with the beam; (2) make the top layer messy first, using a thin <b>screen oxide</b> or a <b>pre-amorphisation implant</b>, so there are no corridors. Fix the damage: <b>rapid thermal anneal (RTA)</b>, a very quick, very hot heating (seconds) that rebuilds the crystal and switches the dopants on, without letting them spread much.</details>
+<details><summary>d) Thermal budget</summary>Thermal budget = how much total heating the wafer gets (temperature and time together, the "Dt"). Every hot step lets dopants spread a bit more. Tiny chips need dopants to stay exactly in place, so we keep the heating short and small.</details>
+</div></div>
+</div></section>
+
+<script>
+{
+{
+const $=s=>document.querySelector(s);
+const L=(k,i,m,end=99)=>k<i||k>end?'':`<g class="${k===i?'n':''}">${m}</g>`;
+const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${s}</text>`;
+const arr=(x1,y1,x2,y2,m='aK',c='#888',w=2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" marker-end="url(#${m})"/>`;
+const fmt=v=>{if(!isFinite(v))return '–';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/10**e;return `${m.toFixed(2)} × 10${sup(e)}`};
+const sup=n=>String(n).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)]||(c==='-'?'⁻':c)).join('');
+const um=v=>v<0.1?(v*1000).toFixed(1)+' nm':v.toFixed(v<1?3:2)+' µm';
+const cc={};let ct=0;const col=n=>{const now=performance.now();if(now-ct>800){for(const k in cc)delete cc[k];ct=now}if(!cc[n]){const s=document.createElement('span');s.style.color=`var(${n})`;document.body.appendChild(s);cc[n]=getComputedStyle(s).color;s.remove()}return cc[n]};
+
+function Player(id,n,draw,cap){
+  const el=document.getElementById(id),svg=el.querySelector('svg'),b=el.querySelector('.cap b'),sp=el.querySelector('.cap span'),dots=el.querySelector('.dots'),pb=el.querySelector('[data-a=p]');
+  let k=0,tm=null;
+  dots.innerHTML='<i></i>'.repeat(n);
+  const show=()=>{svg.innerHTML=draw(k);const [t,c]=cap(k);b.textContent=`${k+1}/${n} · ${t}`;sp.textContent=c;[...dots.children].forEach((d,i)=>d.className=i===k?'on':'')};
+  const stop=()=>{clearInterval(tm);tm=null;pb.textContent='Play'};
+  el.querySelector('[data-a=b]').onclick=()=>{stop();k=Math.max(0,k-1);show()};
+  el.querySelector('[data-a=n]').onclick=()=>{stop();k=Math.min(n-1,k+1);show()};
+  pb.onclick=()=>{if(tm)return stop();if(k===n-1)k=0;show();pb.textContent='Pause';tm=setInterval(()=>{if(k>=n-1)return stop();k++;show()},3200)};
+  show();return {show};
+}
+function seg(id,cb){const g=document.getElementById(id);g.onclick=e=>{const t=e.target.closest('button');if(!t)return;[...g.children].forEach(x=>x.setAttribute('aria-pressed',x===t));cb(t.dataset.v)}}
+
+/* ---------- Ch1 wafer ---------- */
+const wcap=[['Start with sand','Sand is made of silicon + oxygen. We clean it until it is almost 100% pure silicon.'],
+['Melt it','Melt the pure silicon in a pot (crucible) at 1415 °C. A tiny bit of dopant is added to the liquid.'],
+['Pull a crystal (CZ method)','Dip a small seed crystal in, then slowly pull it up while spinning. The silicon freezes onto it as one big perfect crystal, called an ingot.'],
+['Shape it','Grind the ingot into a perfect cylinder. Cut a flat edge so we know which way the crystal faces.'],
+['Slice it','Cut the ingot into thin round slices. Each slice is a wafer.'],
+['Polish it','The sliced wafer is rough. Grind and polish it until it is mirror smooth.'],
+['Clean it','Wash it with special chemicals (RCA clean). Now chips can be built on it.']];
+Player('pWafer',7,k=>{
+  if(k===0)return `<path d="M40,200 Q100,120 160,200Z" fill="#d8b878"/>${T(55,222,'Quartz sand SiO₂')}${arr(175,165,225,165)}${[[245,150],[275,170],[305,145],[330,175],[265,190],[300,195]].map(([x,y])=>`<polygon class="si n" points="${x},${y} ${x+22},${y-8} ${x+30},${y+12} ${x+8},${y+20}"/>`).join('')}${T(235,228,'Poly-Si, 99.9999999%')}`;
+  const cru=`<path d="M140,120 L140,205 Q140,215 150,215 L250,215 Q260,215 260,205 L260,120" fill="none" stroke="var(--mut)" stroke-width="5"/><rect class="melt" x="144" y="145" width="112" height="66" rx="4"/>${[0,1,2,3,4].map(i=>`<rect x="122" y="${132+i*16}" width="8" height="9" fill="#d33"/><rect x="270" y="${132+i*16}" width="8" height="9" fill="#d33"/>`).join('')}`;
+  if(k===1)return `<g class="n">${cru}</g>${T(150,235,'Si melt 1415 °C in quartz crucible')}${T(290,150,'heaters','sm')}`;
+  if(k===2)return `${cru}<line x1="200" y1="8" x2="200" y2="40" stroke="var(--ink)" stroke-width="3"/><rect class="si grow" x="181" y="40" width="38" height="108" rx="10"/><path d="M178,26 A22,7 0 1,0 222,26" fill="none" stroke="var(--acc)" stroke-width="2" marker-end="url(#aB)"/>${arr(240,60,240,22,'aB','#1d2bd8')}${T(250,40,'pull + rotate')}${T(20,80,'Single-crystal ingot')}${T(150,235,'O from crucible ~10¹⁸ cm⁻³')}`;
+  if(k===3)return `<g class="n"><rect class="si" x="50" y="80" width="300" height="80" rx="40"/><rect x="80" y="80" width="250" height="7" fill="var(--card)"/></g>${T(110,74,'flat ground along the length')}${T(60,190,'Ground to 150 / 200 / 300 mm diameter')}`;
+  if(k===4)return `<rect class="si" x="30" y="80" width="150" height="80" rx="40"/>${[0,1,2,3,4,5,6].map(i=>`<ellipse class="si n" style="animation-delay:${i*.15}s" cx="${205+i*26}" cy="120" rx="8" ry="40" stroke="var(--bg)" stroke-width="2"/>`).join('')}<line x1="188" y1="60" x2="188" y2="180" stroke="var(--pr)" stroke-width="2" stroke-dasharray="4 3"/>${T(150,200,'wire saw')}${T(200,200,'wafers ~775 µm')}`;
+  if(k===5)return `<polyline class="si" points="40,110 ${Array.from({length:22},(_,i)=>`${50+i*6},${i%2?104:110}`).join(' ')} 180,110 180,135 40,135" />${T(40,160,'as-sawn: rough, damaged')}${arr(190,122,225,122)}<rect class="si n" x="235" y="108" width="140" height="27"/><line x1="235" y1="108" x2="375" y2="108" stroke="#fff" stroke-width="2" class="n"/>${T(235,160,'lapped + etched + CMP')}`;
+  return `<g class="n"><path class="si" d="M200,45 A75,75 0 1,1 166,188 L234,188 A75,75 0 0,1 200,45Z"/>${[-2,-1,0,1].map(i=>`<line x1="${200+i*30+15}" y1="55" x2="${200+i*30+15}" y2="185" stroke="var(--bg)" stroke-opacity=".5"/>`).join('')}${[-2,-1,0,1].map(i=>`<line x1="130" y1="${120+i*30+15}" x2="270" y2="${120+i*30+15}" stroke="var(--bg)" stroke-opacity=".5"/>`).join('')}</g>${T(20,60,'SC-1: particles, organics')}${T(20,80,'HF: native oxide')}${T(20,100,'SC-2: metal ions')}${T(165,215,'primary flat')}`;
+},k=>wcap[k]);
+
+/* ---------- Ch2 litho ---------- */
+let pos=false,wet=false;
+const litho=Player('pLitho',10,k=>{
+  const open=pos?[[30,170],[230,370]]:[[170,230]], keep=pos?[[170,230]]:[[40,170],[230,360]];
+  let s=`<rect class="si" x="40" y="150" width="320" height="75"/>${T(50,212,'Silicon')}`;
+  if(k>=1){s+=`<g class="${k===1?'n':''}"><rect class="ox" x="40" y="130" width="320" height="20"/></g>`;}
+  if(k>=8){s+=open.map(([a,b])=>wet?`<path class="bgp n" d="M${a-20},130 A20,20 0 0,0 ${a},150 L${b},150 A20,20 0 0,0 ${b+20},130Z"/>`:`<rect class="bgp n" x="${a}" y="130" width="${b-a}" height="20"/>`).join('');}
+  if(k>=1)s+=T(300,145,'SiO₂');
+  if(k>=2&&k<=5)s+=`<g class="${k===2?'n':''}"><rect class="pr" x="40" y="112" width="320" height="18"/>${k===5?(pos?[[40,170],[230,360]]:[[40,170],[230,360]]).map(([a,b])=>`<rect class="prx n" style="animation-delay:.8s" x="${a}" y="112" width="${b-a}" height="18"/>`).join(''):''}</g>`;
+  if(k>=6&&k<=8)s+=keep.map(([a,b])=>`<rect class="pr ${k===6?'n':''}" x="${a}" y="112" width="${b-a}" height="18"/>`).join('');
+  if(k>=2&&k<=8)s+=T(44,106,'photoresist','sm');
+  if(k===2)s+=`<path d="M160,70 A40,12 0 1,0 240,70" fill="none" stroke="var(--acc)" stroke-width="2.5" marker-end="url(#aB)"/>${T(150,50,'spin 3000–5000 rpm')}`;
+  if(k===3||k===7)s+=`<rect x="30" y="226" width="340" height="10" rx="3" fill="#e8642a" class="n"/>${[90,170,250,330].map(x=>`<path class="n" d="M${x},100 q6,-10 0,-20 q-6,-10 0,-20" stroke="var(--mut)" fill="none" stroke-width="1.5"/>`).join('')}${T(140,30,k===3?'soft bake ~90 °C: solvent out':'hard bake 120–140 °C')}`;
+  if(k===4||k===5)s+=`<g class="${k===4?'n':''}"><rect x="40" y="56" width="320" height="12" fill="light-dark(#d9e6f2,#2c3850)" stroke="var(--mut)"/><rect x="170" y="56" width="60" height="12" fill="#222"/></g>${T(300,50,'mask','sm')}${T(150,50,'chrome (opaque)','sm')}`;
+  if(k===4)s+=`<path d="M45,62 h10 M50,57 v10 M345,62 h10 M350,57 v10" stroke="var(--pr)" stroke-width="2"/>`;
+  if(k===5)s+=`<g class="n">${Array.from({length:16},(_,i)=>50+i*20).map(x=>arr(x,8,x,x>165&&x<235?52:108,'aU','#7b3fe4',2)).join('')}</g>${T(20,22,'UV','sm')}`;
+  return s;
+},k=>{
+  const c=[['Clean','Wash the wafer. Even one speck of dust ruins the chip.'],
+['Add a layer to cut','Grow a thin glass layer (SiO₂) on top. This is the layer we want to cut a pattern into. Figure 1(a).'],
+['Coat with photoresist','Drop light-sensitive liquid in the middle and spin the wafer fast, so it spreads into a thin even coat. Figure 1(b).'],
+['Soft bake','Warm it gently (~90 °C). This dries the liquid and makes it stick well.'],
+['Line up the mask','The mask is like a stencil: clear glass with a black pattern. Line it up exactly over the wafer.'],
+['Shine UV light','Light passes through the clear parts only. The coat under the clear parts gets "hit" by light (light pink). Figure 1(c).'],
+['Develop (wash)',pos?'POSITIVE resist: the part hit by light washes away. What stays = same shape as the black on the mask.':'NEGATIVE resist: the part hit by light becomes hard and stays. The dark part washes away. Figure 1(d).'],
+['Hard bake','Bake it hotter (~120–140 °C) so the coat becomes tough, like a shield.'],
+['Etch',wet?'WET etch (liquid acid): eats in every direction, so it also eats sideways under the shield. Round walls.':'DRY etch (plasma gas): eats straight down only. Straight walls, exact copy. Figure 1(e).'],
+['Remove the coat',pos?'Strip off the leftover coat. A small block of glass is left in the middle.':'Strip off the leftover coat. Now there is a hole in the glass layer. Figure 1(f).']];return c[k]});
+seg('sgRes',v=>{pos=v==='pos';litho.show()});seg('sgEtch',v=>{wet=v==='wet';litho.show()});
+
+/* ---------- Ch3 oxidation ---------- */
+const kB=8.617e-5,DG={dry:[772,1.23,6.23e6,2.0],wet:[386,0.78,1.63e8,2.05]};
+let amb='dry',oxTm=null,oxG={top:0,bot:0};
+const cst=(a,Tc)=>{const p=DG[a],K=Tc+273,B=p[0]*Math.exp(-p[1]/(kB*K)),BA=p[2]/1.68*Math.exp(-p[3]/(kB*K));return {B,A:B/BA}};
+const xox=(a,Tc,t)=>{const {A,B}=cst(a,Tc);return A/2*(Math.sqrt(1+4*B*t/(A*A))-1)};
+function oxDraw(){
+  const Tc=+$('#iT').value,t=+$('#it').value,x=xox(amb,Tc,t),{A}=cst(amb,Tc);
+  $('#vT').textContent=Tc;$('#vt').textContent=t.toFixed(2);
+  $('#oX').textContent=um(x);$('#oC').textContent=um(.46*x);$('#oRg').textContent=x<A/2?'Early: grows steadily':x>2*A?'Later: slowing down':'Starting to slow';
+  const s=Math.min(60,140/Math.max(x,1e-6)),up=.54*x*s,dn=.46*x*s,y0=105;
+  oxG={top:y0-up-16,bot:y0+dn};const mol='<g id="mol">'+Array.from({length:7},(_,i)=>`<circle r="4" cx="${70+i*42}" cy="${y0-up-16}" fill="${amb==='wet'?'#2a9df4':'#e0457b'}"/>`).join('')+'</g>';
+  $('#oxSvg').innerHTML=`  <rect class="si" x="40" y="${y0+dn}" width="320" height="${215-y0-dn}"/><rect class="ox" x="40" y="${y0-up}" width="320" height="${up+dn}"/>
+  <line x1="20" y1="${y0}" x2="380" y2="${y0}" stroke="var(--ink)" stroke-dasharray="5 4"/>${T(230,y0-4,'old silicon surface','sm')}
+  ${mol}${T(44,20,amb==='wet'?'steam (H₂O) travels down':'oxygen (O₂) travels down')}${up+dn>18?T(44,y0+dn-5,'SiO₂'):''}${T(44,y0+dn+18,'Silicon: oxygen reacts here')}`;
+  // plot
+  const W=420,H=230,l=48,b=196,tm=10,xm=xox('wet',Tc,tm)*1.05,px=v=>l+v/tm*(W-l-12),py=v=>b-v/xm*(b-14);
+  const path=a=>Array.from({length:81},(_,i)=>{const tt=i/8;return `${px(tt)},${py(xox(a,Tc,tt))}`}).join(' ');
+  const ticks=[0,.25,.5,.75,1].map(f=>`${T(4,py(f*xm)+4,(f*xm).toFixed(2),'sm')}<line x1="${l}" x2="${W-12}" y1="${py(f*xm)}" y2="${py(f*xm)}" stroke="var(--line)"/>`).join('');
+  $('#dgSvg').innerHTML=`${ticks}${[0,2,4,6,8,10].map(h=>T(px(h)-4,b+16,h,'sm')).join('')}${T(W-80,b+30,'time (h)','sm')}${T(l+6,12,'oxide (µm)','sm')}
+  <polyline points="${path('wet')}" fill="none" stroke="#2a9df4" stroke-width="${amb==='wet'?3:1.5}"/><polyline points="${path('dry')}" fill="none" stroke="var(--pr)" stroke-width="${amb==='dry'?3:1.5}"/>
+  ${T(px(6.5),py(xox('wet',Tc,6.5))-8,'wet')}${T(px(8),py(xox('dry',Tc,8))-8,'dry')}<circle cx="${px(t)}" cy="${py(x)}" r="6" fill="var(--acc)"/>`;
+}
+seg('sgAmb',v=>{amb=v;oxDraw()});$('#iT').oninput=oxDraw;$('#it').oninput=oxDraw;
+$('#oxPlay').onclick=()=>{if(oxTm){clearInterval(oxTm);oxTm=null;$('#oxPlay').textContent='Play time';return}$('#it').value=0;$('#oxPlay').textContent='Pause';oxTm=setInterval(()=>{const v=+$('#it').value+0.05;if(v>10){clearInterval(oxTm);oxTm=null;$('#oxPlay').textContent='Play time';return}$('#it').value=v;oxDraw()},50)};
+oxDraw();
+
+/* ---------- Ch4 lattice ---------- */
+function Lat(cv,mode,out){
+  const C=11,R=6;let st;
+  const reset=()=>{st={d:mode==='s'?[5,3]:[4.5,2.5],from:null,v:[7,2],vf:null,hops:0,t0:performance.now()}};
+  reset();
+  const nb=(p,step)=>{const o=[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>[p[0]+a,p[1]+b]);return o.filter(([a,b])=>mode==='s'?(a>=0&&a<C&&b>=0&&b<R):(a>=.5&&a<=C-1.5&&b>=.5&&b<=R-1.5))};
+  let last=0;
+  const tick=now=>{
+    const dt=mode==='s'?420:420;
+    if(now-last>dt){last=now;
+      if(mode==='s'){const n=nb(st.v);const p=n[Math.floor(Math.random()*n.length)];st.vf=[...st.v];st.from=null;
+        if(p[0]===st.d[0]&&p[1]===st.d[1]){st.from=[...st.d];st.d=[...st.v];st.hops++}st.v=p;}
+      else{const n=nb(st.d);st.from=[...st.d];st.d=n[Math.floor(Math.random()*n.length)];st.hops++}
+      out.textContent=st.hops+' hops'}
+    const f=Math.min(1,(now-last)/300);
+    const w=cv.clientWidth,h=cv.clientHeight,dpr=devicePixelRatio||1;if(cv.width!==Math.round(w*dpr)){cv.width=w*dpr;cv.height=h*dpr}
+    const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+    const sx=w/C,sy=h/R,P=([a,b])=>[sx*(a+.5),sy*(b+.5)];
+    const si=col('--si'),ln=col('--line'),acc=col('--np'),pr=col('--pr'),mu=col('--mut');
+    g.strokeStyle=ln;g.lineWidth=3;
+    for(let i=0;i<C;i++)for(let j=0;j<R;j++){const [x,y]=P([i,j]);if(i<C-1){g.beginPath();g.moveTo(x,y);g.lineTo(x+sx,y);g.stroke()}if(j<R-1){g.beginPath();g.moveTo(x,y);g.lineTo(x,y+sy);g.stroke()}}
+    const r=Math.min(sx,sy)*.26;
+    for(let i=0;i<C;i++)for(let j=0;j<R;j++){const isV=mode==='s'&&i===st.v[0]&&j===st.v[1],isD=mode==='s'&&i===st.d[0]&&j===st.d[1],isM=mode==='s'&&f<1&&st.vf&&!st.from&&i===st.vf[0]&&j===st.vf[1];if(isV||isD||isM)continue;const [x,y]=P([i,j]);g.fillStyle=si;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+    const lerp=(a,b)=>[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
+    if(mode==='s'){
+      const vp=st.vf?P(lerp(st.v,st.v)):P(st.v);g.setLineDash([4,3]);g.strokeStyle=mu;g.lineWidth=2;g.beginPath();g.arc(vp[0],vp[1],r,0,7);g.stroke();g.setLineDash([]);
+      if(st.vf&&!(st.from)){const sw=P(lerp(st.v,st.vf));g.fillStyle=si;g.beginPath();g.arc(sw[0],sw[1],r,0,7);g.fill()}
+      const dp=P(st.from?lerp(st.from,st.d):st.d);g.fillStyle=acc;g.beginPath();g.arc(dp[0],dp[1],r*1.1,0,7);g.fill();
+    }else{const dp=P(st.from?lerp(st.from,st.d):st.d);g.fillStyle=pr;g.beginPath();g.arc(dp[0],dp[1],r*.7,0,7);g.fill()}
+  };
+  return {tick,reset:()=>{reset();out.textContent='0 hops'}};
+}
+const lS=Lat($('#cvS'),'s',$('#hS')),lI=Lat($('#cvI'),'i',$('#hI'));
+$('#latReset').onclick=()=>{lS.reset();lI.reset()};
+
+/* two-step profile */
+const erfc=x=>{const z=Math.abs(x),t=1/(1+.5*z),r=t*Math.exp(-z*z-1.26551223+t*(1.00002368+t*(.37409196+t*(.09678418+t*(-.18628806+t*(.27886807+t*(-1.13520398+t*(1.48851587+t*(-.82215223+t*.17087277)))))))));return x>=0?r:2-r};
+const N0p=1.1e20,NB=3e16,D1T1=1.31e-12,D2T2=5.33e-9;
+function prof(){
+  const p=+$('#iP').value,cv=$('#cvP'),w=cv.clientWidth,h=cv.clientHeight,dpr=devicePixelRatio||1;cv.width=w*dpr;cv.height=h*dpr;
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
+  let N,xj,lab,N0,Q;
+  if(p<=.3){const Dt=Math.max(1e-18,D1T1*p/.3);N=x=>N0p*erfc(x/(2*Math.sqrt(Dt)));let lo=0,hi=1e-3;for(let i=0;i<60;i++){const m=(lo+hi)/2;N(m)>NB?lo=m:hi=m}xj=lo;N0=N0p;Q=2*N0p*Math.sqrt(Dt/Math.PI);lab=`Step 1: put dopant on surface (${(p/.3*15).toFixed(0)} min)`}
+  else{const Dt=D2T2*(p-.3)/.7+D1T1;Q=1.42e14;N0=Q/Math.sqrt(Math.PI*Dt);N=x=>N0*Math.exp(-(x*x)/(4*Dt));xj=N0>NB?2*Math.sqrt(Dt*Math.log(N0/NB)):0;lab=`Step 2: push it deeper (${((p-.3)/.7*5).toFixed(1)} h)`}
+  const xm=Math.max(0.08,[0.1,0.2,0.5,1,2,3,4,5].find(v=>v>=xj*1e4*1.35)||5);
+  const l=52,b=h-34,px=x=>l+x/xm*(w-l-14),py=v=>b-(Math.log10(Math.max(v,1e14))-14)/7*(b-10);
+  g.clearRect(0,0,w,h);g.font='12px Inter';g.fillStyle=col('--mut');g.strokeStyle=col('--line');g.lineWidth=1;
+  for(let e=14;e<=21;e++){g.beginPath();g.moveTo(l,py(10**e));g.lineTo(w-14,py(10**e));g.stroke();g.fillText('10'+sup(e),8,py(10**e)+4)}
+  for(let i=0;i<=4;i++){const xv=xm*i/4;g.fillText(xv.toFixed(xm<1?2:1),px(xv)-8,b+16)}g.fillText('depth (µm)',w-80,b+30);g.fillText('amount of dopant',l+4,14);
+  g.strokeStyle=col('--mut');g.setLineDash([5,4]);g.beginPath();g.moveTo(l,py(NB));g.lineTo(w-14,py(NB));g.stroke();g.setLineDash([]);g.fillText('wafer\'s own doping level',w-200,py(NB)-6);
+  g.strokeStyle=col(p<=.3?'--pr':'--np');g.lineWidth=3;g.beginPath();for(let i=0;i<=300;i++){const x=xm*i/300,v=N(x*1e-4);const y=py(v);i?g.lineTo(px(x),y):g.moveTo(px(x),y)}g.stroke();
+  if(xj>0){g.fillStyle=col('--acc');g.beginPath();g.arc(px(xj*1e4),py(NB),6,0,7);g.fill();g.fillText('x_j',px(xj*1e4)+8,py(NB)+18)}
+  $('#pS').textContent=lab;$('#pN').textContent=fmt(N0)+' cm⁻³';$('#pX').textContent=um(xj*1e4);
+}
+let pTm=null;$('#iP').oninput=prof;
+$('#pPlay').onclick=()=>{if(pTm){clearInterval(pTm);pTm=null;$('#pPlay').textContent='Play both steps';return}$('#iP').value=0;$('#pPlay').textContent='Pause';pTm=setInterval(()=>{const v=+$('#iP').value+.004;if(v>1){clearInterval(pTm);pTm=null;$('#pPlay').textContent='Play both steps';return}$('#iP').value=v;prof()},40)};
+
+/* lateral */
+const lat=()=>{const xj=+$('#iXj').value,s=50,a=.87*xj*s,bb=xj*s,L=3-2*.87*xj;$('#vXj').textContent=xj.toFixed(2);$('#oLs').textContent=um(.87*xj);$('#oLc').textContent=L>0?um(L):'0 (broken)';
+ const sx=125,dx=275;
+ $('#latSvg').innerHTML=`<rect class="si" x="10" y="60" width="380" height="135"/>${T(20,185,'p-Si')}
+ ${xj>0?`<path class="np" d="M10,60 L${sx+a},60 A${a},${bb} 0 0,1 ${sx},${60+bb} L10,${60+bb}Z"/><path class="np" d="M390,60 L${dx-a},60 A${a},${bb} 0 0,0 ${dx},${60+bb} L390,${60+bb}Z"/>`:''}
+ <rect class="ox" x="${sx}" y="44" width="${dx-sx}" height="16"/>${T(sx+40,38,'gate area, 3 µm wide')}${T(30,52,'S window')}${T(310,52,'D window')}
+ <line x1="${sx}" y1="30" x2="${sx}" y2="195" stroke="var(--ink)" stroke-dasharray="3 3"/><line x1="${dx}" y1="30" x2="${dx}" y2="195" stroke="var(--ink)" stroke-dasharray="3 3"/>
+ ${L>0?`<line x1="${sx+a}" y1="75" x2="${dx-a}" y2="75" stroke="var(--pr)" stroke-width="3"/>${T(180,92,'L = '+L.toFixed(2)+' µm')}`:T(150,100,'They touched! Transistor broken')}`};
+$('#iXj').oninput=lat;lat();
+
+/* channeling */
+let chMode='0',ions=[],hist=new Array(30).fill(0),atoms=[];
+const cvC=$('#cvC');
+const mkAtoms=()=>{atoms=[];const r=chMode==='7'?Math.PI/6:0,cs=Math.cos(r),sn=Math.sin(r);for(let i=-6;i<15;i++)for(let j=-8;j<26;j++){let x=i*34,y=j*17;if(r){const X=x-136,Y=y-136;x=166+X*cs-Y*sn;y=150+X*sn+Y*cs}else{x+=30;y+=30}if(x<22||x>310||y<24||y>292)continue;if(chMode==='a'&&y<130){x+=(Math.random()-.5)*30;y+=(Math.random()-.5)*12}atoms.push([x,y])}hist.fill(0);ions=[]};
+seg('sgCh',v=>{chMode=v;mkAtoms()});mkAtoms();
+const chTick=()=>{
+  const w=cvC.clientWidth,h=cvC.clientHeight,dpr=devicePixelRatio||1;if(cvC.width!==Math.round(w*dpr)){cvC.width=w*dpr;cvC.height=h*dpr}
+  const g=cvC.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+  const sc=Math.min(1,(w-70)/330);g.save();g.translate(Math.max(0,(w-70-330*sc)/2),0);g.scale(sc,sc);
+  if(ions.length<14&&Math.random()<.25){const th=0;ions.push({x:30+Math.random()*272,y:4,a:th+(Math.random()-.5)*.02,e:1,tr:[]})}
+  g.fillStyle=col('--si');atoms.forEach(([x,y])=>{g.beginPath();g.arc(x,y,4.5,0,7);g.fill()});
+  const pr=col('--pr');
+  ions=ions.filter(o=>{for(let s=0;s<3;s++){o.x+=Math.sin(o.a)*2.2;o.y+=Math.cos(o.a)*2.2;o.e-=.0035;
+      for(const [ax,ay] of atoms){const d=Math.hypot(ax-o.x,ay-o.y);if(d<6.5){o.a+=(Math.random()-.5)*1.6;o.e-=.17;o.x+=(o.x-ax)*.3;break}}
+      if(o.x<20)o.a=Math.abs(o.a);if(o.x>310)o.a=-Math.abs(o.a);
+      o.tr.push([o.x,o.y]);if(o.tr.length>40)o.tr.shift();
+      if(o.e<=0||o.y>h-6){hist[Math.min(29,Math.floor(o.y/(h/30)))]++;return false}}
+    g.strokeStyle=pr;g.globalAlpha=.6;g.lineWidth=1.5;g.beginPath();o.tr.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();g.globalAlpha=1;g.fillStyle=pr;g.beginPath();g.arc(o.x,o.y,3,0,7);g.fill();return true});
+  g.restore();
+  const mx=Math.max(1,...hist),hx=w-58;g.fillStyle=col('--np');hist.forEach((c,i)=>{g.fillRect(hx,i*h/30+1,c/mx*52,h/30-2)});
+  g.fillStyle=col('--mut');g.font='11px Inter';g.fillText('stop depth →',hx-80,12);
+};
+
+/* animation loop */
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target._vis=e.isIntersecting));[$('#cvS'),$('#cvI'),cvC].forEach(c=>io.observe(c));
+const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const oxSvg=$('#oxSvg');io.observe(oxSvg);
+const oxTick=now=>{const m=document.getElementById('mol');if(!m)return;[...m.children].forEach((c,i)=>{const ph=(now/(2200+i%3*700)+i*.17)%1;c.setAttribute('cy',oxG.top+ph*(oxG.bot-oxG.top));c.setAttribute('opacity',1-ph*.7)})};
+const loop=now=>{if(oxSvg._vis)oxTick(now);if($('#cvS')._vis)lS.tick(now);if($('#cvI')._vis)lI.tick(now);if(cvC._vis)chTick();requestAnimationFrame(loop)};
+if(!red)requestAnimationFrame(loop);else{lS.tick(performance.now());lI.tick(performance.now())}
+const ro=new ResizeObserver(()=>prof());ro.observe($('#cvP'));prof();
+}
+}
+</script>
+</body>
+</html>
