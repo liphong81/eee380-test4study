@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EEE380 Chapters 1–4 animated</title>
+<meta name="claude:search" content="An animated study pack for semiconductor fabrication: wafer making, photolithography, thermal oxidation and dopant diffusion. Each topic is a step-through cross-section animation or simulator with play controls, sliders and toggles, plus formula cards and worked answers to a past-year test. Looks like an illustrated lab notebook with coloured wafer cross-sections.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Spectral:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#ecebf5);--mut:light-dark(#5b5f6e,#a6aac0);--line:light-dark(#e1e3ea,#272b40);--acc:light-dark(#1d2bd8,#8e98ff);--card:light-dark(#f4f5f9,#15172a);--si:light-dark(#a2a8b6,#687088);--ox:light-dark(#8cc2ff,#3f80d4);--pr:#e0457b;--prx:light-dark(#f6bdd0,#7d2b49);--uv:#7b3fe4;--ni:light-dark(#d9a441,#b8862a);--po:light-dark(#b23a3a,#cc5555);--me:light-dark(#c9a227,#d9b440);--np:light-dark(#1d2bd8,#6f7cff);--dl:light-dark(#d8d3f3,#3b3566);--melt:#f08a24}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:700;line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(30px,4.5vw,44px)}h3{font-size:22px;margin-top:1.6em}
+.w{max-width:1240px;margin:0 auto;padding:0 18px}
+p{max-width:70ch}.mut{color:var(--mut)}code{overflow-wrap:anywhere}.scroll{overflow-x:auto}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--acc)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+input,select{font:16px Inter,sans-serif}input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
+svg text{fill:var(--ink);font:12px Inter,sans-serif}svg .sm{font-size:10.5px;fill:var(--mut)}
+.si{fill:var(--si)}.ox{fill:var(--ox)}.pr{fill:var(--pr)}.prx{fill:var(--prx)}.ni{fill:var(--ni)}.po{fill:var(--po)}.me{fill:var(--me)}.np{fill:var(--np);opacity:.8}.bgp{fill:var(--card)}.dl{fill:var(--dl)}.melt{fill:var(--melt)}
+.n{animation:pop .7s ease both}@keyframes pop{from{opacity:0;transform:translateY(-8px)}}
+.grow{transform-box:fill-box;transform-origin:bottom;animation:gr 2.4s ease-out both}@keyframes gr{from{transform:scaleY(.05)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<marker id="aU" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#7b3fe4"/></marker>
+<marker id="aK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#888"/></marker>
+<marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1d2bd8"/></marker>
+</defs></svg>
+
+<style>
+header{background:var(--acc);color:#fff;padding:28px 0 0}
+header h1{font-size:clamp(34px,5.5vw,52px);color:#fff}
+header p{color:#e4e6ff;margin:.2em 0 1em}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:14px}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.14)}
+nav a:hover{background:rgba(255,255,255,.28)}
+@media(min-width:900px){header nav{position:sticky;top:0}}
+</style>
+<header><div class="w">
+<h1>EEE380 front-end, animated</h1>
+<p>Chapters 1–4: wafer to transistor, lithography, oxidation, diffusion. Press <b>Play</b> on any cross-section, or step through it with Back and Next.</p>
+<nav><a href="#ch1">1 · Wafers and flow</a><a href="#ch2">2 · Lithography</a><a href="#ch3">3 · Oxidation</a><a href="#ch4">4 · Diffusion</a><a href="#test">Past test answers</a></nav>
+</div></header>
+
+<style>
+section{padding:44px 0 24px;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.pl{background:var(--card);border-radius:16px;padding:14px}
+.pl svg{width:100%;height:auto;display:block}
+.cap{min-height:5.2em;margin:8px 2px}.cap b{display:block;font-size:17px}.cap span{color:var(--mut)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dots{display:flex;gap:5px;margin-left:auto}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--acc)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.card{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.card h4{margin:0 0 6px;font-size:16px}
+.f{font-family:Spectral,serif;font-size:19px;font-weight:500}
+.tip{border-left:4px solid var(--pr);padding:10px 14px;background:var(--card);border-radius:0 12px 12px 0;margin:14px 0}
+.bars div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5em;gap:10px;align-items:center;margin:5px 0;font-size:14px}
+.bars span.b{height:16px;border-radius:4px;background:var(--acc)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;counter-reset:s}
+.steps li{flex:1 1 140px;background:var(--card);border-radius:12px;padding:10px 12px;font-size:14px;counter-increment:s}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;margin-right:6px;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{font-size:14px;color:var(--mut)}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.out div{background:var(--bg);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mut)}.out b{display:block;font-size:19px;color:var(--ink)}
+label.r{display:block;font-size:14px;color:var(--mut);margin-top:6px}
+details{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}summary{cursor:pointer;font-weight:600;min-height:28px}
+canvas{width:100%;display:block;border-radius:10px;background:var(--bg)}
+</style>
+
+<section id="ch1"><div class="w">
+<h2>Chapter 1: from sand to a working transistor</h2>
+<p class="mut">Fabrication is one short loop (oxidise, pattern, etch, dope, deposit) repeated 30–100+ times. FEOL builds the transistors; BEOL wires them.</p>
+<div class="grid">
+<div class="pl" id="pWafer"><svg viewBox="0 0 400 240"></svg><div class="cap"><b></b><span></span></div><div class="ctl"><button data-a="b">Back</button><button data-a="p">Play</button><button data-a="n">Next</button><span class="dots"></span></div></div>
+<div>
+<div class="card"><h4>CZ vs float-zone</h4>CZ: seed pulled and rotated from a melt in a quartz crucible at 1415 °C. Cheap, large diameter (300 mm), &gt;90% of wafers, but O ≈ 10¹⁸ cm⁻³ from the crucible. FZ: molten zone moves along a rod, no crucible → very low O, high resistivity, power devices, hard beyond 150 mm.</div>
+<div class="card"><h4>Wafer facts</h4>(100) for MOS: lowest interface-state density. (111) for bipolar: oxidises faster. Primary flat marks the (110) direction, secondary flat marks doping type. 300 mm has 2.25× the area of 200 mm → more dies, lower cost per die. Si: bandgap 1.12 eV, lattice a = 0.543 nm.</div>
+<div class="card"><h4>Segregation</h4>Dopant in the melt is rejected by the growing crystal (k₀ &lt; 1), so the melt gets richer and resistivity varies along the ingot.</div>
+</div>
+</div>
+
+<h3>Cleanroom class = max particles ≥ 0.5 µm per ft³</h3>
+<div class="bars" id="clean"></div>
+<p class="mut">People are the biggest particle source. Killer particle rule: anything larger than about half the minimum feature can kill a die.</p>
+
+<h3>RCA clean</h3>
+<ol class="steps"><li><b>SC-1</b> NH₄OH : H₂O₂ : H₂O (1:1:5), 75–80 °C. Removes particles and organics</li><li><b>DI rinse</b></li><li><b>HF dip</b> Dilute HF strips native oxide</li><li><b>SC-2</b> HCl : H₂O₂ : H₂O (1:1:6). Removes metal ions</li><li><b>Rinse and spin dry</b></li></ol>
+
+<h3>A simple NMOS flow: every chapter in one picture</h3>
+<div class="grid">
+<div class="pl" id="pNmos"><svg viewBox="0 0 400 220"></svg><div class="cap"><b></b><span></span></div><div class="ctl"><button data-a="b">Back</button><button data-a="p">Play</button><button data-a="n">Next</button><span class="dots"></span></div></div>
+<div><div class="card"><h4>Levels of integration</h4><table><tr><th>Level</th><th>Devices per chip</th></tr><tr><td>SSI</td><td>&lt; 10²</td></tr><tr><td>MSI</td><td>10²–10³</td></tr><tr><td>LSI</td><td>10³–10⁵</td></tr><tr><td>VLSI</td><td>10⁵–10⁷</td></tr><tr><td>ULSI</td><td>&gt; 10⁷</td></tr></table></div>
+<div class="card"><h4>History in four dates</h4>1947 point-contact transistor (Bell Labs) · 1958 first IC (Kilby, TI) · 1959 planar process (Hoerni, Noyce) · 1971 Intel 4004, ~2,300 transistors. Moore's law: count doubles about every two years.</div></div>
+</div>
+</div></section>
+
+<section id="ch2"><div class="w">
+<h2>Chapter 2: lithography, step by step</h2>
+<p class="mut">This uses the same mask as Figure 1 in your past test: clear glass with a dark (chrome) block in the middle. Switch the resist type and the etch to see what changes.</p>
+<div class="grid">
+<div class="pl" id="pLitho">
+<div class="seg" id="sgRes"><button aria-pressed="false" data-v="pos">Positive resist</button><button aria-pressed="true" data-v="neg">Negative resist</button></div>
+<div class="seg" id="sgEtch"><button aria-pressed="true" data-v="dry">Dry etch (anisotropic)</button><button aria-pressed="false" data-v="wet">Wet etch (isotropic)</button></div>
+<svg viewBox="0 0 400 240"></svg><div class="cap"><b></b><span></span></div><div class="ctl"><button data-a="b">Back</button><button data-a="p">Play</button><button data-a="n">Next</button><span class="dots"></span></div></div>
+<div>
+<div class="tip"><b>Past test link.</b> Figure 1(d) has resist on both sides and a gap in the middle, under the dark part of the mask. Unexposed resist was removed, so it is <b>negative</b> resist. Toggle to Positive and you get the opposite: resist stays in the middle.</div>
+<div class="card"><h4>Positive vs negative</h4>Positive: light breaks the DNQ inhibitor, exposed resist dissolves in TMAH → <b>copy</b> of the mask. Better resolution, no swelling, dominates fine-line work. Negative: light cross-links the polymer, unexposed dissolves → <b>inverse</b> of the mask; swells in organic developer.</div>
+<div class="card"><h4>Resist contrast</h4><div class="f">γ = 1 / log₁₀(D₁₀₀ / D₀)</div>D₀ = 40, D₁₀₀ = 80 mJ/cm² → γ = 1/0.301 = 3.3. Typical positive resist γ = 2–6.</div>
+<div class="card"><h4>Bakes</h4>Soft bake 90–110 °C, 30–60 s: removes solvent, adhesion, uniformity. Post-exposure bake: reduces standing waves (and drives the acid reaction in chemically amplified resists). Hard bake 120–140 °C, 20–30 min: hardens resist for etching.</div>
+</div>
+</div>
+
+<h3>Resolution and depth of focus</h3>
+<div class="grid">
+<div class="pl">
+<div class="f">R = k₁λ / NA &nbsp;&nbsp; DOF = k₂λ / NA²</div>
+<div class="seg" id="sgSrc"></div>
+<label class="r">Wavelength λ: <b id="vL"></b> nm</label><input type="range" id="iL" min="13.5" max="436" step="0.5">
+<label class="r">Numerical aperture NA: <b id="vNA"></b></label><input type="range" id="iNA" min="0.2" max="1.4" step="0.01">
+<label class="r">k₁: <b id="vK1"></b> &nbsp; (k₂ = 0.5)</label><input type="range" id="iK1" min="0.25" max="0.9" step="0.01">
+<div class="out"><div>Resolution R<b id="oR"></b></div><div>Depth of focus<b id="oD"></b></div></div>
+<svg id="rlBar" viewBox="0 0 400 60"></svg>
+</div>
+<div>
+<div class="card"><h4>Exposure systems</h4><table><tr><th>System</th><th>Mask</th><th>Limit</th></tr><tr><td>Contact</td><td>1×, ~1 µm</td><td>Mask damage, particles</td></tr><tr><td>Proximity</td><td>1×, 2–4 µm</td><td>Diffraction across gap</td></tr><tr><td>Step-and-repeat</td><td>4–5× reticle</td><td>Field size</td></tr><tr><td>Step-and-scan</td><td>4×, &lt; 0.1 µm</td><td>Scan precision</td></tr></table></div>
+<div class="card"><h4>Overlay</h4>Budget ≈ F/3. Total error = |mean| + 3σ. 90 nm node: 8 + 24 = 32 nm &gt; 30 nm → fails; remove the 8 nm offset → 24 nm passes.</div>
+<div class="card"><h4>EUV</h4>13.5 nm from tin plasma; everything absorbs it, so all mirrors, all in vacuum. RETs (OPC, phase-shift masks, off-axis illumination, multiple patterning) lower k₁.</div>
+</div>
+</div>
+</div></section>
+
+<section id="ch3"><div class="w">
+<h2>Chapter 3: watch the oxide grow</h2>
+<p class="mut">Oxidant diffuses through the oxide it has already made, then reacts with Si at the interface. The thicker the oxide, the longer the trip, so growth slows down. Values: Deal-Grove constants for (100) Si, initial oxide ignored (τ = 0).</p>
+<div class="grid">
+<div class="pl">
+<div class="seg" id="sgAmb"><button aria-pressed="true" data-v="dry">Dry O₂</button><button aria-pressed="false" data-v="wet">Wet H₂O</button></div>
+<svg id="oxSvg" viewBox="0 0 400 220"></svg>
+<label class="r">Temperature: <b id="vT"></b> °C</label><input type="range" id="iT" min="900" max="1200" step="25" value="1000">
+<label class="r">Time: <b id="vt"></b> h</label><input type="range" id="it" min="0" max="10" step="0.05" value="1">
+<div class="ctl"><button id="oxPlay">Play time</button></div>
+<div class="out"><div>Oxide thickness<b id="oX"></b></div><div>Si consumed (0.46x)<b id="oC"></b></div><div>Above old surface (0.54x)<b id="oU"></b></div><div>Regime<b id="oRg"></b></div></div>
+<svg id="dgSvg" viewBox="0 0 420 230"></svg>
+</div>
+<div>
+<div class="card"><h4>Deal-Grove</h4><div class="f">x² + Ax = B(t + τ)</div>Thin oxide (x ≪ A): x ≈ (B/A)·t, linear, limited by the surface reaction. Thick oxide: x ≈ √(Bt), parabolic, limited by diffusion through the oxide. B ∝ exp(−Eₐ/kT): temperature is the strongest factor.</div>
+<div class="card"><h4>Wet vs dry: past-test table</h4><table class="scroll"><tr><th></th><th>Dry</th><th>Wet</th></tr><tr><td>Reaction</td><td>Si + O₂ → SiO₂</td><td>Si + 2H₂O → SiO₂ + 2H₂</td></tr><tr><td>Rate</td><td>Slow</td><td>Fast, ~10×</td></tr><tr><td>Quality</td><td>Dense, excellent interface</td><td>Lower density, more porous</td></tr><tr><td>Use</td><td>Gate oxide, pad oxide</td><td>Thick field / masking oxide</td></tr></table></div>
+<div class="card"><h4>Rate factors</h4>Temperature (exponential) · ambient (steam ≫ O₂, higher pressure faster) · orientation: (111) ≈ 1.7× the linear rate of (100), parabolic unchanged · heavy doping raises rate · HCl improves quality. Below ~30 nm Deal-Grove under-predicts dry growth.</div>
+<div class="card"><h4>Si consumed: slide exercise</h4>0.8 µm oxide → 0.46 × 0.8 = 0.37 µm of Si used; 0.54 × 0.8 = 0.43 µm sits above the old surface. Wafer 650 → 650.43 µm.</div>
+</div>
+</div>
+
+<h3>LOCOS and STI isolation</h3>
+<div class="grid">
+<div class="pl" id="pLocos"><svg viewBox="0 0 400 200"></svg><div class="cap"><b></b><span></span></div><div class="ctl"><button data-a="b">Back</button><button data-a="p">Play</button><button data-a="n">Next</button><span class="dots"></span></div></div>
+<div>
+<div class="card"><h4>Oxide charges (all shift V<sub>T</sub>)</h4><table><tr><th>Charge</th><th>Cause</th><th>Fix</th></tr><tr><td>Fixed Q<sub>f</sub></td><td>Excess Si near interface</td><td>N₂ anneal, (100)</td></tr><tr><td>Interface Q<sub>it</sub></td><td>Dangling bonds</td><td>Forming gas 400–450 °C</td></tr><tr><td>Mobile Q<sub>m</sub></td><td>Na⁺, K⁺</td><td>Cl in oxide, clean</td></tr><tr><td>Trapped Q<sub>ot</sub></td><td>Radiation, hot carriers</td><td>Rad-hard oxide</td></tr></table><p class="f" style="margin:.5em 0 0">ΔV<sub>T</sub> = −Q / C<sub>ox</sub></p>10 nm oxide: C<sub>ox</sub> = 3.45 × 10⁻⁷ F/cm². Q<sub>f</sub> = 5 × 10¹⁰ q/cm² → −23 mV; double Q<sub>f</sub> → −46 mV.</div>
+<div class="card"><h4>Segregation at the interface</h4>m = C<sub>Si</sub> / C<sub>SiO₂</sub>. Boron m ≈ 0.3: sucked into the oxide, Si surface depleted. P, As m ≈ 10: pile up in Si ahead of the oxide.</div>
+</div>
+</div>
+</div></section>
+
+<section id="ch4"><div class="w">
+<h2>Chapter 4: how dopants move</h2>
+<p class="mut">Both crystals run at the same clock. Count the hops: the substitutional dopant (blue) can only move when a wandering vacancy (dashed ring) happens to land next to it. The interstitial atom (pink) never waits.</p>
+<div class="grid">
+<div class="pl">
+<div class="out" style="margin-top:0"><div>Substitutional (B, P, As, Sb)<b id="hS">0 hops</b></div><div>Interstitial (Cu, Fe, Au, Li)<b id="hI">0 hops</b></div></div>
+<canvas id="cvS" style="height:200px"></canvas><p class="sm mut" style="margin:6px 0 12px;font-size:13px">Substitutional: dopant swaps with a neighbouring vacancy</p>
+<canvas id="cvI" style="height:200px"></canvas><p class="mut" style="margin:6px 0 0;font-size:13px">Interstitial: small atom jumps between gaps in the lattice</p>
+<div class="ctl" style="margin-top:10px"><button id="latReset">Restart both</button></div>
+</div>
+<div>
+<div class="card"><h4>Why interstitial is faster</h4>A vacancy jump needs two things at once: an empty site right next to the atom (vacancies are rare) and enough energy to break Si bonds (Eₐ ≈ 3.5–4 eV). An interstitial atom always has empty gaps around it and is weakly bound (Eₐ ≈ 0.5–1.5 eV), so it jumps far more often. Result: D is orders of magnitude larger and hard to control.</div>
+<div class="card"><h4>Fick's laws</h4><div class="f">J = −D ∂N/∂x &nbsp; ∂N/∂t = D ∂²N/∂x²</div><div class="f">D = D₀ exp(−E<sub>A</sub>/kT)</div>k = 8.614 × 10⁻⁵ eV/K, T in kelvin. Total thermal budget (Dt)<sub>tot</sub> = Σ D<sub>i</sub>t<sub>i</sub>.</div>
+<div class="card"><h4>D calculator (Table 4.1)</h4>
+<select id="dEl" aria-label="Dopant"></select>
+<label class="r">Temperature: <b id="vDT"></b> °C</label><input type="range" id="iDT" min="800" max="1250" step="10" value="1100">
+<label class="r">Time: <b id="vDt"></b> h</label><input type="range" id="iDt" min="0.25" max="10" step="0.25" value="2">
+<div class="out"><div>D<b id="oDD"></b></div><div>Dt<b id="oDt"></b></div><div>2√(Dt)<b id="oDL"></b></div></div>
+<span class="mut" style="font-size:13px">Boron at 1100 °C should give 2.96 × 10⁻¹³ cm²/s (Example 4.1).</span></div>
+</div>
+</div>
+
+<h3>Two-step diffusion: predeposition, then drive-in (Example 4.3)</h3>
+<div class="grid">
+<div class="pl">
+<canvas id="cvP" style="height:280px"></canvas>
+<label class="r">Process time</label><input type="range" id="iP" min="0" max="1" step="0.002" value="0">
+<div class="ctl"><button id="pPlay">Play both steps</button></div>
+<div class="out"><div>Step<b id="pS"></b></div><div>Surface N₀<b id="pN"></b></div><div>Junction x<sub>j</sub><b id="pX"></b></div><div>Dose Q<b id="pQ"></b></div></div>
+</div>
+<div>
+<div class="card"><h4>Constant source → erfc</h4><div class="f">N = N₀ erfc[x / 2√(Dt)]</div>Surface held at solid solubility (N₀ = 1.1 × 10²⁰ at 900 °C). Dose keeps rising: Q = 2N₀√(Dt/π).</div>
+<div class="card"><h4>Limited source → Gaussian</h4><div class="f">N = Q/√(πDt) · exp[−(x/2√(Dt))²]</div>Dose fixed, so the surface drops as the profile spreads. Area under the curve stays the same.</div>
+<div class="card"><h4>Junction depth</h4><div class="f">Gaussian: x<sub>j</sub> = 2√(Dt·ln(N₀/N<sub>B</sub>))</div><div class="f">erfc: x<sub>j</sub> = 2√(Dt)·erfc⁻¹(N<sub>B</sub>/N₀)</div>Example 4.3: predep 900 °C 15 min → 0.0587 µm; drive-in 1100 °C 5 h → N₀ = 1.1 × 10¹⁸, x<sub>j</sub> = 2.77 µm.</div>
+</div>
+</div>
+
+<h3>Lateral diffusion shrinks the channel</h3>
+<div class="grid">
+<div class="pl">
+<svg id="latSvg" viewBox="0 0 400 200"></svg>
+<label class="r">Junction depth x<sub>j</sub>: <b id="vXj"></b> µm</label><input type="range" id="iXj" min="0" max="1.8" step="0.01" value="0.5">
+<div class="out"><div>Lateral spread (0.87 x<sub>j</sub>)<b id="oLs"></b></div><div>Channel length<b id="oLc"></b></div></div>
+</div>
+<div>
+<div class="card"><h4>Problem 4.7</h4>Mask gap 3 µm, erfc, N₀/N<sub>B</sub> = 10⁴ → lateral/vertical = 2.4/2.75 = 0.87. With x<sub>j</sub> = 0.5 µm: 0.435 µm under each edge, L = 3 − 2(0.435) = 2.13 µm. Drag x<sub>j</sub> up to see source and drain merge: this is why thermal diffusion cannot make sub-10 nm transistors.</div>
+<div class="card"><h4>Sheet resistance</h4><div class="f">R = R<sub>s</sub>(L/W), R<sub>s</sub> = ρ/t (Ω/□)</div>5 kΩ at 200 Ω/□ → 25 □ total, minus 2 × 0.65 □ for contact ends → body 23.7 □. Irvin's curves give R<sub>s</sub>x<sub>j</sub> from N₀ and N<sub>B</sub>: Example 4.6 → 800 Ω·µm / 2.77 µm = 289 Ω/□. Four-point probe: R<sub>s</sub> = 4.53 V/I.</div>
+<div class="card"><h4>Measuring and sources</h4>x<sub>j</sub>: groove-and-stain, angle-lap; profiles: spreading resistance, SIMS. Sources: BN, BBr₃, B₂H₆ (boron); POCl₃, PH₃ (phosphorus). As used instead of P for shallow junctions (phosphorus kink). Gettering pulls Cu, Au, Fe, Ni away from devices.</div>
+</div>
+</div>
+</div></section>
+
+<section id="test"><div class="w">
+<h2>Past test (Jan 2026): model answers</h2>
+<p class="mut">Question 1 is Chapter 2, question 2 is Chapters 3–4, question 3 is diffusion vs ion implantation (Chapter 4 with a Chapter 5 flavour). These are study answers I wrote from your notes, not an official marking scheme.</p>
+
+<h3>Q1 Lithography</h3>
+<details open><summary>a(i) Correct order</summary><ol class="steps"><li>Wafer cleaning</li><li>Photoresist spin coat</li><li>Soft bake</li><li>Align mask</li><li>Expose pattern</li><li>Develop photoresist</li><li>Hard bake</li></ol></details>
+<details><summary>a(ii) Two purposes of soft bake</summary>Drives the solvent out of the resist; improves adhesion of resist to the wafer. Also: better thickness uniformity and stops the resist sticking to the mask. About 90 °C for 30–60 s on a hot plate.</details>
+<details><summary>b(i) Steps from Figure 1(a) to 1(f)</summary>(a) Clean wafer and grow SiO₂ barrier (thermal oxidation) → (b) spin-coat photoresist, soft bake → (c) align mask, expose to UV → (d) develop, hard bake → (e) etch the exposed SiO₂ (HF/BOE wet or plasma dry) → (f) strip the resist (acetone, stripper or O₂ plasma). Run the Chapter 2 animation in Negative mode: it is exactly this sequence.</details>
+<details><summary>b(ii) Which resist?</summary><b>Negative.</b> The mask is opaque in the centre, so the centre resist is not exposed. In 1(d) the centre resist is gone and the exposed sides remain. Exposed resist cross-linked and resisted the developer, so the pattern is the inverse of the mask.</details>
+<details><summary>b(iii) Wet vs dry etch of 1(d)</summary>Wet (isotropic): oxide removed sideways as fast as downwards, so it undercuts beneath the resist edges and the window walls are curved, wider than the resist opening. Dry (anisotropic): vertical sidewalls, window the same width as the resist opening. Toggle the etch type in the Chapter 2 animation and step to “Etch”.</details>
+
+<h3>Q2 Oxidation and diffusion</h3>
+<details><summary>a) Wet vs dry table</summary>Use the table in Chapter 3: reactions Si + 2H₂O → SiO₂ + 2H₂ (wet) and Si + O₂ → SiO₂ (dry); wet fast, dry slow; wet lower quality, dry dense and high quality; wet for field/masking oxide, dry for gate oxide.</details>
+<details><summary>b) Substitutional vs interstitial</summary>Substitutional: dopant sits on a lattice site and moves only by swapping into a neighbouring vacancy. Needs a vacancy nearby and energy to break bonds, so it is slow and controllable. Examples: B, P, As, Sb. Interstitial: a small atom moves through the gaps between lattice atoms without needing a vacancy. Fast and hard to control. Examples: Cu, Fe, Au, Li. (Interstitialcy: the impurity pushes a Si atom into an interstitial site.)</details>
+<details><summary>c) Why interstitial is faster</summary>The interstitial atom always has empty neighbouring sites and is weakly bonded, so its activation energy is low and it jumps very often. A vacancy-mediated jump has to wait for a rare vacancy next door and break covalent bonds (high Eₐ). Since D = D₀exp(−Eₐ/kT), the lower Eₐ gives orders of magnitude larger D (Jaeger Fig. 4.5b vs 4.5a). The lattice animation shows the hop counts diverge.</details>
+
+<h3>Q3 Diffusion vs ion implantation</h3>
+<div class="grid">
+<div class="pl">
+<div class="seg" id="sgCh"><button aria-pressed="true" data-v="0">0° (aligned)</button><button aria-pressed="false" data-v="7">7° tilt</button><button aria-pressed="false" data-v="a">Amorphised surface</button></div>
+<canvas id="cvC" style="height:300px"></canvas>
+<p class="mut" style="font-size:13px;margin:6px 0 0">Ions enter from the top. Bars on the right count where they stop. Aligned ions slip down the open channels between atom rows and make the deep tail. In tilt mode the crystal is drawn rotated more than 7° so the effect is easy to see: no straight channel lines up with the beam.</p>
+</div>
+<div>
+<details open><summary>a) How they differ, and why lateral spread kills sub-10 nm</summary>Thermal diffusion: dopant from a surface source moves in at 900–1200 °C, driven by the concentration gradient. Depth is set by Dt, the peak is at the surface, and it spreads sideways about as far as it goes down (~0.8 x<sub>j</sub>). Ion implantation: ionised dopant is accelerated (keV) and fired into the wafer at room temperature. Depth is set by energy (R<sub>p</sub>, ΔR<sub>p</sub>), dose by beam current × time; precise, peak below the surface, little sideways spread. At sub-10 nm the lateral spread is as big as the gate itself: source and drain creep under the gate and merge, causing punch-through and short-channel effects (see the lateral-diffusion slider).</details>
+<details><summary>b) Atoms going too deep</summary><b>Ion channelling.</b> Crystalline Si has open channels along low-index directions between rows of atoms. Ions aligned with a channel only make gentle glancing collisions and lose energy slowly, so they travel much deeper, giving a tail. A tiny change in tilt, wafer cut or surface oxide changes how many ions channel, so junction depth varies from wafer to wafer, and chips are not identical.</details>
+<details><summary>c) Fix plan</summary>Stop channelling: (1) tilt the wafer about 7° (with a twist) so no channel lines up with the beam; (2) implant through a thin amorphous screen oxide, or do a pre-amorphisation implant (Si or Ge) so the surface has no channels. Fix damage: rapid thermal annealing (RTA, about 1000–1100 °C for seconds, or spike/laser anneal). The amorphous layer regrows as crystal and dopants become active, with very little extra diffusion.</details>
+<details><summary>d) Thermal budget</summary>Thermal budget is the total Dt from every hot step, (Dt)<sub>tot</sub> = ΣD<sub>i</sub>t<sub>i</sub>; dopants move about 2√(Dt). D rises exponentially with T, so every furnace step after the implant spreads the junction again. Small chips need nm-scale junctions, so the budget must stay tiny: short RTA instead of long furnace anneals, and low-temperature later steps.</details>
+</div>
+</div>
+
+<h3>Quick checks from your slides</h3>
+<details><summary>Show answers</summary>Ch1: CZ, because it scales to large diameters at low cost. Ch2: increasing NA improves resolution but cuts DOF; overlay 10 + 18 = 28 nm &gt; 25 nm fails. Ch3: very thin oxide is the linear regime, limited by surface reaction; doubling Q<sub>f</sub> doubles ΔV<sub>T</sub> to about −46 mV. Ch4: fixed dose then drive-in gives a Gaussian; arsenic is used because phosphorus shows a kink from enhanced diffusion.</details>
+<p class="mut" style="margin-top:28px">Built from your EEE380 Chapter 1–4 notes and worked-example deck (Jaeger, <i>Introduction to Microelectronic Fabrication</i>). Simulations are simplified for intuition.</p>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const L=(k,i,m,end=99)=>k<i||k>end?'':`<g class="${k===i?'n':''}">${m}</g>`;
+const T=(x,y,s,c='')=>`<text x="${x}" y="${y}" class="${c}">${s}</text>`;
+const arr=(x1,y1,x2,y2,m='aK',c='#888',w=2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" marker-end="url(#${m})"/>`;
+const fmt=v=>{if(!isFinite(v))return '–';const e=Math.floor(Math.log10(Math.abs(v)));const m=v/10**e;return `${m.toFixed(2)} × 10${sup(e)}`};
+const sup=n=>String(n).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)]||(c==='-'?'⁻':c)).join('');
+const um=v=>v<0.1?(v*1000).toFixed(1)+' nm':v.toFixed(v<1?3:2)+' µm';
+const cc={};let ct=0;const col=n=>{const now=performance.now();if(now-ct>800){for(const k in cc)delete cc[k];ct=now}if(!cc[n]){const s=document.createElement('span');s.style.color=`var(${n})`;document.body.appendChild(s);cc[n]=getComputedStyle(s).color;s.remove()}return cc[n]};
+
+function Player(id,n,draw,cap){
+  const el=document.getElementById(id),svg=el.querySelector('svg'),b=el.querySelector('.cap b'),sp=el.querySelector('.cap span'),dots=el.querySelector('.dots'),pb=el.querySelector('[data-a=p]');
+  let k=0,tm=null;
+  dots.innerHTML='<i></i>'.repeat(n);
+  const show=()=>{svg.innerHTML=draw(k);const [t,c]=cap(k);b.textContent=`${k+1}/${n} · ${t}`;sp.textContent=c;[...dots.children].forEach((d,i)=>d.className=i===k?'on':'')};
+  const stop=()=>{clearInterval(tm);tm=null;pb.textContent='Play'};
+  el.querySelector('[data-a=b]').onclick=()=>{stop();k=Math.max(0,k-1);show()};
+  el.querySelector('[data-a=n]').onclick=()=>{stop();k=Math.min(n-1,k+1);show()};
+  pb.onclick=()=>{if(tm)return stop();if(k===n-1)k=0;show();pb.textContent='Pause';tm=setInterval(()=>{if(k>=n-1)return stop();k++;show()},3200)};
+  show();return {show};
+}
+function seg(id,cb){const g=document.getElementById(id);g.onclick=e=>{const t=e.target.closest('button');if(!t)return;[...g.children].forEach(x=>x.setAttribute('aria-pressed',x===t));cb(t.dataset.v)}}
+
+/* ---------- Ch1 wafer ---------- */
+const wcap=[['Purify','Quartz sand (SiO₂) is reduced and refined to electronic-grade polysilicon, impurities at parts per billion.'],
+['Melt (Czochralski)','Polysilicon plus dopant melted in a quartz crucible at 1415 °C. Dopant in the melt sets the wafer resistivity.'],
+['Pull the crystal','A seed crystal is dipped, then slowly pulled and rotated. The ingot copies the seed orientation. Oxygen (~10¹⁸ cm⁻³) comes from the crucible.'],
+['Shape','Ingot ground to exact diameter; a flat or notch is cut to mark orientation (and doping type).'],
+['Slice','Wire saw cuts the ingot into wafers about 725–775 µm thick.'],
+['Lap, etch, polish','Lapping flattens, etching removes saw damage, CMP gives a mirror surface.'],
+['Clean and inspect','RCA clean, then check particles and flatness (TTV). Ready for the fab.']];
+Player('pWafer',7,k=>{
+  if(k===0)return `<path d="M40,200 Q100,120 160,200Z" fill="#d8b878"/>${T(55,222,'Quartz sand SiO₂')}${arr(175,165,225,165)}${[[245,150],[275,170],[305,145],[330,175],[265,190],[300,195]].map(([x,y])=>`<polygon class="si n" points="${x},${y} ${x+22},${y-8} ${x+30},${y+12} ${x+8},${y+20}"/>`).join('')}${T(235,228,'Poly-Si, 99.9999999%')}`;
+  const cru=`<path d="M140,120 L140,205 Q140,215 150,215 L250,215 Q260,215 260,205 L260,120" fill="none" stroke="var(--mut)" stroke-width="5"/><rect class="melt" x="144" y="145" width="112" height="66" rx="4"/>${[0,1,2,3,4].map(i=>`<rect x="122" y="${132+i*16}" width="8" height="9" fill="#d33"/><rect x="270" y="${132+i*16}" width="8" height="9" fill="#d33"/>`).join('')}`;
+  if(k===1)return `<g class="n">${cru}</g>${T(150,235,'Si melt 1415 °C in quartz crucible')}${T(290,150,'heaters','sm')}`;
+  if(k===2)return `${cru}<line x1="200" y1="8" x2="200" y2="40" stroke="var(--ink)" stroke-width="3"/><rect class="si grow" x="181" y="40" width="38" height="108" rx="10"/><path d="M178,26 A22,7 0 1,0 222,26" fill="none" stroke="var(--acc)" stroke-width="2" marker-end="url(#aB)"/>${arr(240,60,240,22,'aB','#1d2bd8')}${T(250,40,'pull + rotate')}${T(20,80,'Single-crystal ingot')}${T(150,235,'O from crucible ~10¹⁸ cm⁻³')}`;
+  if(k===3)return `<g class="n"><rect class="si" x="50" y="80" width="300" height="80" rx="40"/><rect x="80" y="80" width="250" height="7" fill="var(--card)"/></g>${T(110,74,'flat ground along the length')}${T(60,190,'Ground to 150 / 200 / 300 mm diameter')}`;
+  if(k===4)return `<rect class="si" x="30" y="80" width="150" height="80" rx="40"/>${[0,1,2,3,4,5,6].map(i=>`<ellipse class="si n" style="animation-delay:${i*.15}s" cx="${205+i*26}" cy="120" rx="8" ry="40" stroke="var(--bg)" stroke-width="2"/>`).join('')}<line x1="188" y1="60" x2="188" y2="180" stroke="var(--pr)" stroke-width="2" stroke-dasharray="4 3"/>${T(150,200,'wire saw')}${T(200,200,'wafers ~775 µm')}`;
+  if(k===5)return `<polyline class="si" points="40,110 ${Array.from({length:22},(_,i)=>`${50+i*6},${i%2?104:110}`).join(' ')} 180,110 180,135 40,135" />${T(40,160,'as-sawn: rough, damaged')}${arr(190,122,225,122)}<rect class="si n" x="235" y="108" width="140" height="27"/><line x1="235" y1="108" x2="375" y2="108" stroke="#fff" stroke-width="2" class="n"/>${T(235,160,'lapped + etched + CMP')}`;
+  return `<g class="n"><path class="si" d="M200,45 A75,75 0 1,1 166,188 L234,188 A75,75 0 0,1 200,45Z"/>${[-2,-1,0,1].map(i=>`<line x1="${200+i*30+15}" y1="55" x2="${200+i*30+15}" y2="185" stroke="var(--bg)" stroke-opacity=".5"/>`).join('')}${[-2,-1,0,1].map(i=>`<line x1="130" y1="${120+i*30+15}" x2="270" y2="${120+i*30+15}" stroke="var(--bg)" stroke-opacity=".5"/>`).join('')}</g>${T(20,60,'SC-1: particles, organics')}${T(20,80,'HF: native oxide')}${T(20,100,'SC-2: metal ions')}${T(165,215,'primary flat')}`;
+},k=>wcap[k]);
+
+/* cleanroom bars */
+$('#clean').innerHTML=[['Class 1 / ISO 3',1,'EUV / litho bays'],['Class 10 / ISO 4',10,'critical process'],['Class 100 / ISO 5',100,'wafer processing'],['Class 1000 / ISO 6',1000,'support areas'],['Class 10000 / ISO 7',10000,'assembly, packaging']].map(([a,v,u])=>`<div><span>${a}</span><span class="b" style="width:${8+Math.log10(v)*23}%" title="${u}"></span><span>${v.toLocaleString()}</span></div>`).join('');
+
+/* NMOS */
+const ncap=[['Start','p-type (100) wafer, RCA cleaned.'],['Isolation (Ch 3)','Pad oxide + nitride, then LOCOS (or STI) field oxide separates neighbouring transistors. Note the bird’s beak.'],['Gate (Ch 2, 3)','Grow thin dry gate oxide, deposit poly-Si, pattern it with lithography and etch.'],['Source / drain (Ch 4, 5)','Implant As or P. The poly gate itself blocks the ions, so S/D line up with the gate: self-aligned.'],['Contacts','Deposit dielectric, pattern and etch contact holes down to S and D.'],['Metal (BEOL)','Deposit and pattern Al or Cu, add passivation. Real CMOS adds wells, spacers, silicide, 6–10 metal levels.']];
+Player('pNmos',6,k=>{
+  const fo=x=>`<path class="ox" d="M${x(20)},102 L${x(80)},102 C${x(95)},102 ${x(100)},116 ${x(115)},119 C${x(100)},122 ${x(95)},138 ${x(80)},138 L${x(20)},138Z"/>`;
+  return `<rect class="si" x="20" y="120" width="360" height="90"/>${T(30,200,'p-Si (100)')}
+  ${L(k,4,`<rect class="dl" x="20" y="72" width="115" height="48"/><rect class="dl" x="155" y="72" width="90" height="48"/><rect class="dl" x="265" y="72" width="115" height="48"/>`)}
+  ${L(k,3,`<rect class="np" x="112" y="120" width="60" height="17" rx="6"/><rect class="np" x="228" y="120" width="60" height="17" rx="6"/>`)}
+  ${L(k,1,fo(x=>x)+fo(x=>400-x))}
+  ${L(k,2,`<rect class="ox" x="168" y="115" width="64" height="5"/><rect class="po" x="170" y="94" width="60" height="21"/>`)}
+  ${k===3?`<g class="n">${[115,130,145,160,175,190,205,220,235,250,265,280].map(x=>arr(x,20,x,x>165&&x<235?88:114,'aB','#1d2bd8',1.5)).join('')}${T(300,30,'As⁺ ions')}</g>`:''}
+  ${L(k,5,`<rect class="me" x="135" y="72" width="20" height="48"/><rect class="me" x="245" y="72" width="20" height="48"/><rect class="me" x="105" y="60" width="80" height="12"/><rect class="me" x="215" y="60" width="80" height="12"/><rect x="20" y="50" width="360" height="8" class="ni" opacity=".6"/>`)}
+  ${k>=3?T(132,154,'n⁺ S')+T(248,154,'n⁺ D'):''}${k>=2?T(193,88,'G'):''}${k===1?T(22,95,'field oxide')+T(300,95,'field oxide'):''}${k===4?T(30,66,'dielectric + contact holes'):''}${k===5?T(30,45,'passivation'):''}`;
+},k=>ncap[k]);
+
+/* ---------- Ch2 litho ---------- */
+let pos=false,wet=false;
+const litho=Player('pLitho',10,k=>{
+  const open=pos?[[30,170],[230,370]]:[[170,230]], keep=pos?[[170,230]]:[[40,170],[230,360]];
+  let s=`<rect class="si" x="40" y="150" width="320" height="75"/>${T(50,212,'Silicon')}`;
+  if(k>=1){s+=`<g class="${k===1?'n':''}"><rect class="ox" x="40" y="130" width="320" height="20"/></g>`;}
+  if(k>=8){s+=open.map(([a,b])=>wet?`<path class="bgp n" d="M${a-20},130 A20,20 0 0,0 ${a},150 L${b},150 A20,20 0 0,0 ${b+20},130Z"/>`:`<rect class="bgp n" x="${a}" y="130" width="${b-a}" height="20"/>`).join('');}
+  if(k>=1)s+=T(300,145,'SiO₂');
+  if(k>=2&&k<=5)s+=`<g class="${k===2?'n':''}"><rect class="pr" x="40" y="112" width="320" height="18"/>${k===5?(pos?[[40,170],[230,360]]:[[40,170],[230,360]]).map(([a,b])=>`<rect class="prx n" style="animation-delay:.8s" x="${a}" y="112" width="${b-a}" height="18"/>`).join(''):''}</g>`;
+  if(k>=6&&k<=8)s+=keep.map(([a,b])=>`<rect class="pr ${k===6?'n':''}" x="${a}" y="112" width="${b-a}" height="18"/>`).join('');
+  if(k>=2&&k<=8)s+=T(44,106,'photoresist','sm');
+  if(k===2)s+=`<path d="M160,70 A40,12 0 1,0 240,70" fill="none" stroke="var(--acc)" stroke-width="2.5" marker-end="url(#aB)"/>${T(150,50,'spin 3000–5000 rpm')}`;
+  if(k===3||k===7)s+=`<rect x="30" y="226" width="340" height="10" rx="3" fill="#e8642a" class="n"/>${[90,170,250,330].map(x=>`<path class="n" d="M${x},100 q6,-10 0,-20 q-6,-10 0,-20" stroke="var(--mut)" fill="none" stroke-width="1.5"/>`).join('')}${T(140,30,k===3?'soft bake ~90 °C: solvent out':'hard bake 120–140 °C')}`;
+  if(k===4||k===5)s+=`<g class="${k===4?'n':''}"><rect x="40" y="56" width="320" height="12" fill="light-dark(#d9e6f2,#2c3850)" stroke="var(--mut)"/><rect x="170" y="56" width="60" height="12" fill="#222"/></g>${T(300,50,'mask','sm')}${T(150,50,'chrome (opaque)','sm')}`;
+  if(k===4)s+=`<path d="M45,62 h10 M50,57 v10 M345,62 h10 M350,57 v10" stroke="var(--pr)" stroke-width="2"/>`;
+  if(k===5)s+=`<g class="n">${Array.from({length:16},(_,i)=>50+i*20).map(x=>arr(x,8,x,x>165&&x<235?52:108,'aU','#7b3fe4',2)).join('')}</g>${T(20,22,'UV','sm')}`;
+  return s;
+},k=>{
+  const c=[['Clean the wafer','RCA clean (SC-1, HF dip, SC-2) and DI rinse. Any particle becomes a defect.'],
+  ['Grow barrier layer','Thermal SiO₂ (or deposited Si₃N₄ / Al). This is the film we will pattern: Figure 1(a).'],
+  ['Spin-coat photoresist','HMDS primer, resist dispensed in the centre and spun to a 0.5–2 µm film. Thickness ∝ 1/√(spin speed). Figure 1(b).'],
+  ['Soft bake','~90 °C hot plate, 30–60 s: drives out solvent, improves adhesion and uniformity, keeps resist off the mask.'],
+  ['Align the mask','Chrome-on-glass mask lined up to alignment marks from the previous layer. Overlay budget ≈ F/3.'],
+  ['Expose to UV','Light passes only through clear glass; the resist under it (lighter pink) changes solubility. Figure 1(c).'],
+  ['Develop',pos?'Positive: exposed resist dissolves in TMAH. Resist remains under the opaque chrome, a copy of the mask.':'Negative: exposed resist cross-linked and stays; unexposed centre dissolves. Inverse of the mask, as in Figure 1(d).'],
+  ['Hard bake','120–140 °C, 20–30 min. Hardens the resist so it survives etching.'],
+  ['Etch the oxide',wet?'Wet (HF / BOE): isotropic. Etches sideways as fast as down, undercutting the resist edge with curved walls.':'Dry plasma (RIE): anisotropic. Vertical walls, pattern copied exactly. Figure 1(e).'],
+  ['Strip the resist',pos?'Acetone, stripper or O₂ plasma. An SiO₂ island remains in the centre.':'Acetone, stripper or O₂ plasma. A window in the SiO₂ remains: Figure 1(f).']];return c[k]});
+seg('sgRes',v=>{pos=v==='pos';litho.show()});seg('sgEtch',v=>{wet=v==='wet';litho.show()});
+
+/* Rayleigh */
+const srcs=[['g-line',436,0.4,0.8],['i-line',365,0.6,0.7],['KrF',248,0.8,0.5],['ArF immersion',193,1.35,0.3],['EUV',13.5,0.33,0.4]];
+$('#sgSrc').innerHTML=srcs.map((s,i)=>`<button aria-pressed="${i===1}" data-v="${i}">${s[0]}</button>`).join('');
+const rl=()=>{const l=+$('#iL').value,na=+$('#iNA').value,k1=+$('#iK1').value;$('#vL').textContent=l;$('#vNA').textContent=na.toFixed(2);$('#vK1').textContent=k1.toFixed(2);
+ const R=k1*l/na,D=0.5*l/na/na;$('#oR').textContent=R.toFixed(0)+' nm';$('#oD').textContent=D.toFixed(0)+' nm';
+ const w=v=>Math.max(2,Math.min(380,v/1000*380));$('#rlBar').innerHTML=`<rect x="10" y="6" width="${w(R)}" height="18" rx="3" fill="var(--acc)"/>${T(14+w(R),20,'R')}<rect x="10" y="34" width="${w(D)}" height="18" rx="3" fill="var(--pr)"/>${T(14+w(D),48,'DOF')}`};
+const setSrc=i=>{const s=srcs[i];$('#iL').value=s[1];$('#iNA').value=s[2];$('#iK1').value=s[3];rl()};
+seg('sgSrc',v=>setSrc(+v));['#iL','#iNA','#iK1'].forEach(s=>$(s).oninput=rl);setSrc(1);
+
+/* ---------- Ch3 oxidation ---------- */
+const kB=8.617e-5,DG={dry:[772,1.23,6.23e6,2.0],wet:[386,0.78,1.63e8,2.05]};
+let amb='dry',oxTm=null,oxG={top:0,bot:0};
+const cst=(a,Tc)=>{const p=DG[a],K=Tc+273,B=p[0]*Math.exp(-p[1]/(kB*K)),BA=p[2]/1.68*Math.exp(-p[3]/(kB*K));return {B,A:B/BA}};
+const xox=(a,Tc,t)=>{const {A,B}=cst(a,Tc);return A/2*(Math.sqrt(1+4*B*t/(A*A))-1)};
+function oxDraw(){
+  const Tc=+$('#iT').value,t=+$('#it').value,x=xox(amb,Tc,t),{A}=cst(amb,Tc);
+  $('#vT').textContent=Tc;$('#vt').textContent=t.toFixed(2);
+  $('#oX').textContent=um(x);$('#oC').textContent=um(.46*x);$('#oU').textContent=um(.54*x);$('#oRg').textContent=x<A/2?'Linear (reaction)':x>2*A?'Parabolic (diffusion)':'Transition';
+  const s=Math.min(60,140/Math.max(x,1e-6)),up=.54*x*s,dn=.46*x*s,y0=105;
+  oxG={top:y0-up-16,bot:y0+dn};const mol='<g id="mol">'+Array.from({length:7},(_,i)=>`<circle r="4" cx="${70+i*42}" cy="${y0-up-16}" fill="${amb==='wet'?'#2a9df4':'#e0457b'}"/>`).join('')+'</g>';
+  $('#oxSvg').innerHTML=`  <rect class="si" x="40" y="${y0+dn}" width="320" height="${215-y0-dn}"/><rect class="ox" x="40" y="${y0-up}" width="320" height="${up+dn}"/>
+  <line x1="20" y1="${y0}" x2="380" y2="${y0}" stroke="var(--ink)" stroke-dasharray="5 4"/>${T(250,y0-4,'original Si surface','sm')}
+  ${mol}${T(44,20,amb==='wet'?'H₂O diffuses in':'O₂ diffuses in')}${up+dn>18?T(44,y0+dn-5,'SiO₂'):''}${T(44,y0+dn+18,'Si, reaction at the interface')}`;
+  // plot
+  const W=420,H=230,l=48,b=196,tm=10,xm=xox('wet',Tc,tm)*1.05,px=v=>l+v/tm*(W-l-12),py=v=>b-v/xm*(b-14);
+  const path=a=>Array.from({length:81},(_,i)=>{const tt=i/8;return `${px(tt)},${py(xox(a,Tc,tt))}`}).join(' ');
+  const ticks=[0,.25,.5,.75,1].map(f=>`${T(4,py(f*xm)+4,(f*xm).toFixed(2),'sm')}<line x1="${l}" x2="${W-12}" y1="${py(f*xm)}" y2="${py(f*xm)}" stroke="var(--line)"/>`).join('');
+  $('#dgSvg').innerHTML=`${ticks}${[0,2,4,6,8,10].map(h=>T(px(h)-4,b+16,h,'sm')).join('')}${T(W-80,b+30,'time (h)','sm')}${T(l+6,12,'oxide (µm)','sm')}
+  <polyline points="${path('wet')}" fill="none" stroke="#2a9df4" stroke-width="${amb==='wet'?3:1.5}"/><polyline points="${path('dry')}" fill="none" stroke="var(--pr)" stroke-width="${amb==='dry'?3:1.5}"/>
+  ${T(px(6.5),py(xox('wet',Tc,6.5))-8,'wet')}${T(px(8),py(xox('dry',Tc,8))-8,'dry')}<circle cx="${px(t)}" cy="${py(x)}" r="6" fill="var(--acc)"/>`;
+}
+seg('sgAmb',v=>{amb=v;oxDraw()});$('#iT').oninput=oxDraw;$('#it').oninput=oxDraw;
+$('#oxPlay').onclick=()=>{if(oxTm){clearInterval(oxTm);oxTm=null;$('#oxPlay').textContent='Play time';return}$('#it').value=0;$('#oxPlay').textContent='Pause';oxTm=setInterval(()=>{const v=+$('#it').value+0.05;if(v>10){clearInterval(oxTm);oxTm=null;$('#oxPlay').textContent='Play time';return}$('#it').value=v;oxDraw()},50)};
+oxDraw();
+
+/* LOCOS / STI */
+const lcap=[['LOCOS 1: pad oxide + nitride','Thin pad oxide (stress relief) and LPCVD Si₃N₄ deposited over the whole wafer.'],['LOCOS 2: pattern nitride','Nitride kept only over the future active area. Nitride blocks oxygen.'],['LOCOS 3: wet field oxidation','Thick (0.5–1 µm) oxide grows where the nitride is open. Oxygen creeps sideways under the nitride edge and lifts it: the bird’s beak.'],['LOCOS 4: strip nitride','Active area is left between field oxides. Drawback: bird’s beak wastes area, surface not flat, limits scaling.'],['STI 1: etch trenches','Shallow trench isolation (≤ 0.25 µm nodes): trenches etched into Si through a nitride mask.'],['STI 2: liner + CVD fill','Thin thermal liner oxide repairs etch damage and rounds corners; trench overfilled with CVD oxide.'],['STI 3: CMP, strip nitride','CMP planarises; oxide stays only in the trenches. Sharp edges, flat surface, better packing density.']];
+Player('pLocos',7,k=>{
+  if(k<4){const fo=x=>`<path class="ox" d="M${x(20)},68 L${x(105)},68 C${x(130)},68 ${x(140)},92 ${x(165)},98 C${x(140)},104 ${x(130)},128 ${x(105)},128 L${x(20)},128Z"/>`;
+   let s=`<rect class="si" x="20" y="100" width="360" height="90"/>${T(30,180,'Si')}`;
+   if(k<2)s+=`<rect class="ox" x="20" y="96" width="360" height="4"/><rect class="ni ${k===0?'n':''}" x="20" y="86" width="360" height="10"/>`;
+   if(k===1)s=`<rect class="si" x="20" y="100" width="360" height="90"/><rect class="ox" x="20" y="96" width="360" height="4"/><rect class="ni n" x="140" y="86" width="120" height="10"/>`;
+   if(k>=2)s+=`<g class="${k===2?'n':''}">${fo(x=>x)+fo(x=>400-x)}</g><rect class="ox" x="150" y="96" width="100" height="4"/>`;
+   if(k===2)s+=`<path class="ni" d="M140,80 Q155,86 170,88 L230,88 Q245,86 260,80 L260,88 Q245,95 230,96 L170,96 Q155,95 140,88Z"/>${T(150,40,'bird’s beak')}${arr(160,45,160,85)}`;
+   if(k===3)s+=`${T(160,80,'active area')}${T(30,60,'field oxide')}`;
+   return s+(k<2?T(30,80,k===0?'Si₃N₄ on pad oxide':''):'');}
+  let s=`<path class="si" d="M20,100 L60,100 L60,150 L110,150 L110,100 L290,100 L290,150 L340,150 L340,100 L380,100 L380,190 L20,190Z"/>`;
+  if(k===4)s+=`<rect class="ni" x="20" y="90" width="40" height="10"/><rect class="ni" x="110" y="90" width="180" height="10"/><rect class="ni" x="340" y="90" width="40" height="10"/>${T(60,170,'trench')}${T(290,170,'trench')}`;
+  if(k===5)s+=`<rect class="ni" x="20" y="90" width="40" height="10"/><rect class="ni" x="110" y="90" width="180" height="10"/><rect class="ni" x="340" y="90" width="40" height="10"/><g class="n"><rect class="ox" x="20" y="60" width="360" height="30"/><rect class="ox" x="60" y="90" width="50" height="60"/><rect class="ox" x="290" y="90" width="50" height="60"/></g>${T(30,55,'CVD oxide overfill')}`;
+  if(k===6)s+=`<g class="n"><rect class="ox" x="60" y="100" width="50" height="50"/><rect class="ox" x="290" y="100" width="50" height="50"/></g>${T(150,90,'flat active area')}${T(62,170,'STI')}${T(292,170,'STI')}`;
+  return s;
+},k=>lcap[k]);
+
+/* ---------- Ch4 lattice ---------- */
+function Lat(cv,mode,out){
+  const C=11,R=6;let st;
+  const reset=()=>{st={d:mode==='s'?[5,3]:[4.5,2.5],from:null,v:[7,2],vf:null,hops:0,t0:performance.now()}};
+  reset();
+  const nb=(p,step)=>{const o=[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>[p[0]+a,p[1]+b]);return o.filter(([a,b])=>mode==='s'?(a>=0&&a<C&&b>=0&&b<R):(a>=.5&&a<=C-1.5&&b>=.5&&b<=R-1.5))};
+  let last=0;
+  const tick=now=>{
+    const dt=mode==='s'?420:420;
+    if(now-last>dt){last=now;
+      if(mode==='s'){const n=nb(st.v);const p=n[Math.floor(Math.random()*n.length)];st.vf=[...st.v];st.from=null;
+        if(p[0]===st.d[0]&&p[1]===st.d[1]){st.from=[...st.d];st.d=[...st.v];st.hops++}st.v=p;}
+      else{const n=nb(st.d);st.from=[...st.d];st.d=n[Math.floor(Math.random()*n.length)];st.hops++}
+      out.textContent=st.hops+' hops'}
+    const f=Math.min(1,(now-last)/300);
+    const w=cv.clientWidth,h=cv.clientHeight,dpr=devicePixelRatio||1;if(cv.width!==Math.round(w*dpr)){cv.width=w*dpr;cv.height=h*dpr}
+    const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+    const sx=w/C,sy=h/R,P=([a,b])=>[sx*(a+.5),sy*(b+.5)];
+    const si=col('--si'),ln=col('--line'),acc=col('--np'),pr=col('--pr'),mu=col('--mut');
+    g.strokeStyle=ln;g.lineWidth=3;
+    for(let i=0;i<C;i++)for(let j=0;j<R;j++){const [x,y]=P([i,j]);if(i<C-1){g.beginPath();g.moveTo(x,y);g.lineTo(x+sx,y);g.stroke()}if(j<R-1){g.beginPath();g.moveTo(x,y);g.lineTo(x,y+sy);g.stroke()}}
+    const r=Math.min(sx,sy)*.26;
+    for(let i=0;i<C;i++)for(let j=0;j<R;j++){const isV=mode==='s'&&i===st.v[0]&&j===st.v[1],isD=mode==='s'&&i===st.d[0]&&j===st.d[1],isM=mode==='s'&&f<1&&st.vf&&!st.from&&i===st.vf[0]&&j===st.vf[1];if(isV||isD||isM)continue;const [x,y]=P([i,j]);g.fillStyle=si;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+    const lerp=(a,b)=>[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
+    if(mode==='s'){
+      const vp=st.vf?P(lerp(st.v,st.v)):P(st.v);g.setLineDash([4,3]);g.strokeStyle=mu;g.lineWidth=2;g.beginPath();g.arc(vp[0],vp[1],r,0,7);g.stroke();g.setLineDash([]);
+      if(st.vf&&!(st.from)){const sw=P(lerp(st.v,st.vf));g.fillStyle=si;g.beginPath();g.arc(sw[0],sw[1],r,0,7);g.fill()}
+      const dp=P(st.from?lerp(st.from,st.d):st.d);g.fillStyle=acc;g.beginPath();g.arc(dp[0],dp[1],r*1.1,0,7);g.fill();
+    }else{const dp=P(st.from?lerp(st.from,st.d):st.d);g.fillStyle=pr;g.beginPath();g.arc(dp[0],dp[1],r*.7,0,7);g.fill()}
+  };
+  return {tick,reset:()=>{reset();out.textContent='0 hops'}};
+}
+const lS=Lat($('#cvS'),'s',$('#hS')),lI=Lat($('#cvI'),'i',$('#hI'));
+$('#latReset').onclick=()=>{lS.reset();lI.reset()};
+
+/* D calculator */
+const tab={B:[10.5,3.69],Al:[8.0,3.47],Ga:[3.6,3.51],In:[16.5,3.90],P:[10.5,3.69],As:[0.32,3.56],Sb:[5.6,3.95]};
+$('#dEl').innerHTML=Object.keys(tab).map(e=>`<option>${e}</option>`).join('');
+const dc=()=>{const [D0,E]=tab[$('#dEl').value],Tc=+$('#iDT').value,h=+$('#iDt').value,D=D0*Math.exp(-E/(8.614e-5*(Tc+273))),Dt=D*h*3600;
+ $('#vDT').textContent=Tc;$('#vDt').textContent=h;$('#oDD').textContent=fmt(D)+' cm²/s';$('#oDt').textContent=fmt(Dt)+' cm²';$('#oDL').textContent=um(2*Math.sqrt(Dt)*1e4)};
+['#dEl','#iDT','#iDt'].forEach(s=>$(s).oninput=dc);dc();
+
+/* two-step profile */
+const erfc=x=>{const z=Math.abs(x),t=1/(1+.5*z),r=t*Math.exp(-z*z-1.26551223+t*(1.00002368+t*(.37409196+t*(.09678418+t*(-.18628806+t*(.27886807+t*(-1.13520398+t*(1.48851587+t*(-.82215223+t*.17087277)))))))));return x>=0?r:2-r};
+const N0p=1.1e20,NB=3e16,D1T1=1.31e-12,D2T2=5.33e-9;
+function prof(){
+  const p=+$('#iP').value,cv=$('#cvP'),w=cv.clientWidth,h=cv.clientHeight,dpr=devicePixelRatio||1;cv.width=w*dpr;cv.height=h*dpr;
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
+  let N,xj,lab,N0,Q;
+  if(p<=.3){const Dt=Math.max(1e-18,D1T1*p/.3);N=x=>N0p*erfc(x/(2*Math.sqrt(Dt)));let lo=0,hi=1e-3;for(let i=0;i<60;i++){const m=(lo+hi)/2;N(m)>NB?lo=m:hi=m}xj=lo;N0=N0p;Q=2*N0p*Math.sqrt(Dt/Math.PI);lab=`Predep 900 °C, ${(p/.3*15).toFixed(1)} min (erfc)`}
+  else{const Dt=D2T2*(p-.3)/.7+D1T1;Q=1.42e14;N0=Q/Math.sqrt(Math.PI*Dt);N=x=>N0*Math.exp(-(x*x)/(4*Dt));xj=N0>NB?2*Math.sqrt(Dt*Math.log(N0/NB)):0;lab=`Drive-in 1100 °C, ${((p-.3)/.7*5).toFixed(2)} h (Gaussian)`}
+  const xm=Math.max(0.08,[0.1,0.2,0.5,1,2,3,4,5].find(v=>v>=xj*1e4*1.35)||5);
+  const l=52,b=h-34,px=x=>l+x/xm*(w-l-14),py=v=>b-(Math.log10(Math.max(v,1e14))-14)/7*(b-10);
+  g.clearRect(0,0,w,h);g.font='12px Inter';g.fillStyle=col('--mut');g.strokeStyle=col('--line');g.lineWidth=1;
+  for(let e=14;e<=21;e++){g.beginPath();g.moveTo(l,py(10**e));g.lineTo(w-14,py(10**e));g.stroke();g.fillText('10'+sup(e),8,py(10**e)+4)}
+  for(let i=0;i<=4;i++){const xv=xm*i/4;g.fillText(xv.toFixed(xm<1?2:1),px(xv)-8,b+16)}g.fillText('depth (µm)',w-80,b+30);g.fillText('N (cm⁻³)',l+4,14);
+  g.strokeStyle=col('--mut');g.setLineDash([5,4]);g.beginPath();g.moveTo(l,py(NB));g.lineTo(w-14,py(NB));g.stroke();g.setLineDash([]);g.fillText('N_B = 3×10¹⁶ (n-type wafer)',w-200,py(NB)-6);
+  g.strokeStyle=col(p<=.3?'--pr':'--np');g.lineWidth=3;g.beginPath();for(let i=0;i<=300;i++){const x=xm*i/300,v=N(x*1e-4);const y=py(v);i?g.lineTo(px(x),y):g.moveTo(px(x),y)}g.stroke();
+  if(xj>0){g.fillStyle=col('--acc');g.beginPath();g.arc(px(xj*1e4),py(NB),6,0,7);g.fill();g.fillText('x_j',px(xj*1e4)+8,py(NB)+18)}
+  $('#pS').textContent=lab;$('#pN').textContent=fmt(N0)+' cm⁻³';$('#pX').textContent=um(xj*1e4);$('#pQ').textContent=fmt(Q)+' cm⁻²';
+}
+let pTm=null;$('#iP').oninput=prof;
+$('#pPlay').onclick=()=>{if(pTm){clearInterval(pTm);pTm=null;$('#pPlay').textContent='Play both steps';return}$('#iP').value=0;$('#pPlay').textContent='Pause';pTm=setInterval(()=>{const v=+$('#iP').value+.004;if(v>1){clearInterval(pTm);pTm=null;$('#pPlay').textContent='Play both steps';return}$('#iP').value=v;prof()},40)};
+
+/* lateral */
+const lat=()=>{const xj=+$('#iXj').value,s=50,a=.87*xj*s,bb=xj*s,L=3-2*.87*xj;$('#vXj').textContent=xj.toFixed(2);$('#oLs').textContent=um(.87*xj);$('#oLc').textContent=L>0?um(L):'0: merged!';
+ const sx=125,dx=275;
+ $('#latSvg').innerHTML=`<rect class="si" x="10" y="60" width="380" height="135"/>${T(20,185,'p-Si')}
+ ${xj>0?`<path class="np" d="M10,60 L${sx+a},60 A${a},${bb} 0 0,1 ${sx},${60+bb} L10,${60+bb}Z"/><path class="np" d="M390,60 L${dx-a},60 A${a},${bb} 0 0,0 ${dx},${60+bb} L390,${60+bb}Z"/>`:''}
+ <rect class="ox" x="${sx}" y="44" width="${dx-sx}" height="16"/>${T(sx+40,38,'mask oxide: 3 µm gap')}${T(30,52,'S window')}${T(310,52,'D window')}
+ <line x1="${sx}" y1="30" x2="${sx}" y2="195" stroke="var(--ink)" stroke-dasharray="3 3"/><line x1="${dx}" y1="30" x2="${dx}" y2="195" stroke="var(--ink)" stroke-dasharray="3 3"/>
+ ${L>0?`<line x1="${sx+a}" y1="75" x2="${dx-a}" y2="75" stroke="var(--pr)" stroke-width="3"/>${T(180,92,'L = '+L.toFixed(2)+' µm')}`:T(150,100,'Source and drain merged: punch-through')}`};
+$('#iXj').oninput=lat;lat();
+
+/* channeling */
+let chMode='0',ions=[],hist=new Array(30).fill(0),atoms=[];
+const cvC=$('#cvC');
+const mkAtoms=()=>{atoms=[];const r=chMode==='7'?Math.PI/6:0,cs=Math.cos(r),sn=Math.sin(r);for(let i=-6;i<15;i++)for(let j=-8;j<26;j++){let x=i*34,y=j*17;if(r){const X=x-136,Y=y-136;x=166+X*cs-Y*sn;y=150+X*sn+Y*cs}else{x+=30;y+=30}if(x<22||x>310||y<24||y>292)continue;if(chMode==='a'&&y<130){x+=(Math.random()-.5)*30;y+=(Math.random()-.5)*12}atoms.push([x,y])}hist.fill(0);ions=[]};
+seg('sgCh',v=>{chMode=v;mkAtoms()});mkAtoms();
+const chTick=()=>{
+  const w=cvC.clientWidth,h=cvC.clientHeight,dpr=devicePixelRatio||1;if(cvC.width!==Math.round(w*dpr)){cvC.width=w*dpr;cvC.height=h*dpr}
+  const g=cvC.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+  const sc=Math.min(1,(w-70)/330);g.save();g.translate(Math.max(0,(w-70-330*sc)/2),0);g.scale(sc,sc);
+  if(ions.length<14&&Math.random()<.25){const th=0;ions.push({x:30+Math.random()*272,y:4,a:th+(Math.random()-.5)*.02,e:1,tr:[]})}
+  g.fillStyle=col('--si');atoms.forEach(([x,y])=>{g.beginPath();g.arc(x,y,4.5,0,7);g.fill()});
+  const pr=col('--pr');
+  ions=ions.filter(o=>{for(let s=0;s<3;s++){o.x+=Math.sin(o.a)*2.2;o.y+=Math.cos(o.a)*2.2;o.e-=.0035;
+      for(const [ax,ay] of atoms){const d=Math.hypot(ax-o.x,ay-o.y);if(d<6.5){o.a+=(Math.random()-.5)*1.6;o.e-=.17;o.x+=(o.x-ax)*.3;break}}
+      if(o.x<20)o.a=Math.abs(o.a);if(o.x>310)o.a=-Math.abs(o.a);
+      o.tr.push([o.x,o.y]);if(o.tr.length>40)o.tr.shift();
+      if(o.e<=0||o.y>h-6){hist[Math.min(29,Math.floor(o.y/(h/30)))]++;return false}}
+    g.strokeStyle=pr;g.globalAlpha=.6;g.lineWidth=1.5;g.beginPath();o.tr.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();g.globalAlpha=1;g.fillStyle=pr;g.beginPath();g.arc(o.x,o.y,3,0,7);g.fill();return true});
+  g.restore();
+  const mx=Math.max(1,...hist),hx=w-58;g.fillStyle=col('--np');hist.forEach((c,i)=>{g.fillRect(hx,i*h/30+1,c/mx*52,h/30-2)});
+  g.fillStyle=col('--mut');g.font='11px Inter';g.fillText('stop depth →',hx-80,12);
+};
+
+/* animation loop */
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target._vis=e.isIntersecting));[$('#cvS'),$('#cvI'),cvC].forEach(c=>io.observe(c));
+const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const oxSvg=$('#oxSvg');io.observe(oxSvg);
+const oxTick=now=>{const m=document.getElementById('mol');if(!m)return;[...m.children].forEach((c,i)=>{const ph=(now/(2200+i%3*700)+i*.17)%1;c.setAttribute('cy',oxG.top+ph*(oxG.bot-oxG.top));c.setAttribute('opacity',1-ph*.7)})};
+const loop=now=>{if(oxSvg._vis)oxTick(now);if($('#cvS')._vis)lS.tick(now);if($('#cvI')._vis)lI.tick(now);if(cvC._vis)chTick();requestAnimationFrame(loop)};
+if(!red)requestAnimationFrame(loop);else{lS.tick(performance.now());lI.tick(performance.now())}
+const ro=new ResizeObserver(()=>prof());ro.observe($('#cvP'));prof();
+}
+</script>
+</body>
+</html>
